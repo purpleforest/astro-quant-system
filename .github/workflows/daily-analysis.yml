@@ -2,9 +2,9 @@ name: Daily Astro-Quant Analysis & Pages Deploy
 
 on:
   schedule:
-    # 22:00 America/Vancouver = 05:00 UTC (PDT) / 06:00 UTC (PST)
-    # DST gate step ensures exact 22:00 Vancouver execution year-round.
-    - cron: "0 5,6 * * *"
+    # 22:07 America/Vancouver = 05:07 UTC (UTC-7) / 06:07 UTC (UTC-8)
+    # Off-peak minute (:07) avoids GitHub's :00 global cron queue congestion.
+    - cron: "7 5,6 * * *"
   workflow_dispatch:
     inputs:
       period:
@@ -43,31 +43,42 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check America/Vancouver 22:00 DST Gate
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Check America/Vancouver 22:00 Gate & Dedup
         id: gate
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          CUR_HOUR=$(TZ="America/Vancouver" date +%H)
-          echo "Current America/Vancouver hour: $CUR_HOUR"
-          if [ "$CUR_HOUR" = "22" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          fi
+          pip install -q tzdata
+          python - <<'PY'
+          import os
+          from datetime import datetime, timedelta
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
 
-      - name: Checkout repository
-        if: steps.gate.outputs.run == 'true'
-        uses: actions/checkout@v4
+          now = datetime.now(ZoneInfo("America/Vancouver"))
+          target = (now + timedelta(days=1)).date().isoformat()
+          marker = Path("memory/last_scheduled_daily.txt")
+          last_done = marker.read_text(encoding="utf-8").strip() if marker.exists() else ""
 
-      - name: Set up Python 3.13
-        if: steps.gate.outputs.run == 'true'
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          cache: "pip"
+          print(f"America/Vancouver now: {now.isoformat()} (hour={now.hour}), target={target}, last_done={last_done}")
+          # Allow hour 22 or 23 so GitHub Actions cron queue delays up to 110 min never drop a run;
+          # marker file ensures the second UTC slot (06:07) skips cleanly once already sent.
+          should_run = (now.hour in (22, 23)) and (last_done != target)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"run={'true' if should_run else 'false'}\n")
+              f.write(f"target_date={target}\n")
+          PY
 
       - name: Install dependencies
         if: steps.gate.outputs.run == 'true'
@@ -95,8 +106,13 @@ jobs:
           fi
           python run.py forecast --period "$PERIOD" $DATE_ARG $NOTIFY_ARG
 
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            mkdir -p memory
+            echo "${{ steps.gate.outputs.target_date }}" > memory/last_scheduled_daily.txt
+          fi
+
           # On Sunday 22:00 PT, also generate rolling weekly outlook dashboard
-          DOW=$(TZ="America/Vancouver" date +%u)
+          DOW=$(python -c 'from datetime import datetime; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo("America/Vancouver")).isoweekday())')
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$DOW" = "7" ]; then
             python run.py forecast --period weekly
           fi
@@ -108,7 +124,7 @@ jobs:
           git config user.email "astro-quant-bot@users.noreply.github.com"
           git add memory/ outputs/ data/
           if ! git diff --cached --quiet; then
-            git commit -m "chore(forecast): automated daily astro-quant update ($(TZ=America/Vancouver date +%Y-%m-%d))"
+            git commit -m "chore(forecast): automated daily astro-quant update ($(date -u +%Y-%m-%d))"
             git push
           fi
 

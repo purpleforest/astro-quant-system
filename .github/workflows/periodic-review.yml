@@ -2,9 +2,9 @@ name: Periodic Astro-Quant Review & Self-Learning
 
 on:
   schedule:
-    # Mon-Fri 17:00 America/Vancouver = Tue-Sat 00:00 UTC (PDT) / 01:00 UTC (PST)
-    # Python auto mode runs ONLY on Friday/week-end, month-end, or year-end US trading close.
-    - cron: "0 0,1 * * 2-6"
+    # Mon-Fri 17:07 America/Vancouver = Tue-Sat 00:07 UTC (UTC-7) / 01:07 UTC (UTC-8)
+    # Off-peak minute (:07) avoids GitHub's :00 global cron queue congestion.
+    - cron: "7 0,1 * * 2-6"
   workflow_dispatch:
     inputs:
       review_type:
@@ -43,31 +43,35 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check America/Vancouver 17:00 DST Gate
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Check America/Vancouver 17:00 Gate
         id: gate
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          CUR_HOUR=$(TZ="America/Vancouver" date +%H)
-          echo "Current America/Vancouver hour: $CUR_HOUR"
-          if [ "$CUR_HOUR" = "17" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          fi
+          pip install -q tzdata
+          python - <<'PY'
+          import os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
 
-      - name: Checkout repository
-        if: steps.gate.outputs.run == 'true'
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.13
-        if: steps.gate.outputs.run == 'true'
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          cache: "pip"
+          now = datetime.now(ZoneInfo("America/Vancouver"))
+          print(f"America/Vancouver now: {now.isoformat()} (hour={now.hour})")
+          # Allow hour 17 or 18 to absorb GitHub Actions cron delays; run.py deduplicates by output file.
+          should_run = now.hour in (17, 18)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"run={'true' if should_run else 'false'}\n")
+          PY
 
       - name: Install dependencies
         if: steps.gate.outputs.run == 'true'
@@ -109,7 +113,7 @@ jobs:
           git config user.email "astro-quant-bot@users.noreply.github.com"
           git add memory/ outputs/
           if ! git diff --cached --quiet; then
-            git commit -m "chore(review): periodic self-learning weights update ($(TZ=America/Vancouver date +%Y-%m-%d))"
+            git commit -m "chore(review): periodic self-learning weights update ($(date -u +%Y-%m-%d))"
             git push
           fi
 
