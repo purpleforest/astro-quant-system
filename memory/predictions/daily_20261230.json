@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-30T03:37:41.190783+00:00",
+  "generated_utc": "2026-12-30T04:43:40.201824+00:00",
   "period_type": "daily",
   "focus_date": "2026-12-30",
   "horizon_start": "2026-12-30",
@@ -21,7 +21,7 @@
     "voc_session_hours": 0.0,
     "lichun_bazi": "丙午 庚寅 己酉 丙寅"
   },
-  "weights_review_count": 0,
+  "weights_review_count": 1,
   "factor_labels": {
     "east_wuxing_flow": "东方·五行干支",
     "east_solar_term": "东方·节气交替",
@@ -50,9 +50,9 @@
       "atr_pct": 1.51,
       "percentile_52w": 0.7047,
       "regime_52w": "偏高区",
-      "eastern_score": 2.44,
+      "eastern_score": 2.45,
       "western_score": -0.97,
-      "trend_score": 0.73,
+      "trend_score": 0.74,
       "volatility_level": 3,
       "confluence_status": "高波分歧",
       "raw_factors": {
@@ -68,44 +68,44 @@
         "west_natal_transit": 0.2145
       },
       "factor_contributions": {
-        "east_wuxing_flow": 0.2185,
+        "east_wuxing_flow": 0.2196,
         "east_solar_term": 0.0,
-        "east_clash_break": 0.5312,
-        "east_hexagram_xiu": 0.5929,
-        "east_qimen": 0.3625,
-        "west_outer_aspect": 0.2694,
-        "west_inner_station": -0.1883,
+        "east_clash_break": 0.5339,
+        "east_hexagram_xiu": 0.5958,
+        "east_qimen": 0.3643,
+        "west_outer_aspect": 0.2707,
+        "west_inner_station": -0.1892,
         "west_lunation_eclipse": 0.0,
-        "west_moon_voc": -0.9231,
-        "west_natal_transit": 0.2145
+        "west_moon_voc": -0.9277,
+        "west_natal_transit": 0.2156
       },
       "factor_weights": {
-        "east_wuxing_flow": 1.0,
-        "east_solar_term": 1.0,
-        "east_clash_break": 1.0,
-        "east_hexagram_xiu": 1.0,
-        "east_qimen": 1.0,
-        "west_outer_aspect": 1.0,
-        "west_inner_station": 1.0,
-        "west_lunation_eclipse": 1.0,
-        "west_moon_voc": 1.0,
-        "west_natal_transit": 1.0
+        "east_wuxing_flow": 1.005,
+        "east_solar_term": 1.005,
+        "east_clash_break": 1.005,
+        "east_hexagram_xiu": 1.005,
+        "east_qimen": 1.005,
+        "west_outer_aspect": 1.005,
+        "west_inner_station": 1.005,
+        "west_lunation_eclipse": 0.9548,
+        "west_moon_voc": 1.005,
+        "west_natal_transit": 1.005
       },
       "applied_rules": [],
       "turning_days": [
         {
           "date": "2027-01-03",
           "volatility_level": 5,
-          "trend_score": -1.35,
+          "trend_score": -1.36,
           "confluence_status": "高波分歧"
         }
       ],
       "daily_series": [
         {
           "date": "2026-12-30",
-          "eastern_score": 2.44,
+          "eastern_score": 2.45,
           "western_score": -0.97,
-          "trend_score": 0.73,
+          "trend_score": 0.74,
           "volatility_level": 3,
           "confluence_status": "高波分歧",
           "raw_factors": {
@@ -124,8 +124,8 @@
         {
           "date": "2026-12-31",
           "eastern_score": 0.32,
-          "western_score": 1.85,
-          "trend_score": 1.08,
+          "western_score": 1.86,
+          "trend_score": 1.09,
           "volatility_level": 1,
           "confluence_status": "中性",
           "raw_factors": {
@@ -144,7 +144,7 @@
         {
           "date": "2027-01-01",
           "eastern_score": 1.26,
-          "western_score": 1.77,
+          "western_score": 1.78,
           "trend_score": 1.52,
           "volatility_level": 1,
           "confluence_status": "多头共振",
@@ -183,9 +183,9 @@
         },
         {
           "date": "2027-01-03",
-          "eastern_score": -3.2,
+          "eastern_score": -3.21,
           "western_score": 0.49,
-          "trend_score": -1.35,
+          "trend_score": -1.36,
           "volatility_level": 5,
           "confluence_status": "高波分歧",
           "raw_factors": {
@@ -203,7 +203,7 @@
         },
         {
           "date": "2027-01-04",
-          "eastern_score": 2.33,
+          "eastern_score": 2.34,
           "western_score": 1.44,
           "trend_score": 1.89,
           "volatility_level": 3,
@@ -223,9 +223,9 @@
         },
         {
           "date": "2027-01-05",
-          "eastern_score": 0.19,
-          "western_score": 0.93,
-          "trend_score": 0.56,
+          "eastern_score": 0.2,
+          "western_score": 0.94,
+          "trend_score": 0.57,
           "volatility_level": 3,
           "confluence_status": "中性",
           "raw_factors": {
@@ -243,9 +243,9 @@
         },
         {
           "date": "2027-01-06",
-          "eastern_score": 3.64,
-          "western_score": 0.27,
-          "trend_score": 1.96,
+          "eastern_score": 3.65,
+          "western_score": 0.25,
+          "trend_score": 1.95,
           "volatility_level": 2,
           "confluence_status": "中性",
           "raw_factors": {
@@ -264,8 +264,8 @@
         {
           "date": "2027-01-07",
           "eastern_score": 0.73,
-          "western_score": 1.61,
-          "trend_score": 1.17,
+          "western_score": 1.59,
+          "trend_score": 1.16,
           "volatility_level": 2,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -283,9 +283,9 @@
         },
         {
           "date": "2027-01-08",
-          "eastern_score": 1.46,
-          "western_score": 0.98,
-          "trend_score": 1.22,
+          "eastern_score": 1.47,
+          "western_score": 0.96,
+          "trend_score": 1.21,
           "volatility_level": 3,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -303,9 +303,9 @@
         },
         {
           "date": "2027-01-09",
-          "eastern_score": -0.6,
+          "eastern_score": -0.61,
           "western_score": 0.13,
-          "trend_score": -0.23,
+          "trend_score": -0.24,
           "volatility_level": 3,
           "confluence_status": "中性",
           "raw_factors": {
@@ -323,8 +323,8 @@
         },
         {
           "date": "2027-01-10",
-          "eastern_score": 3.41,
-          "western_score": -0.7,
+          "eastern_score": 3.42,
+          "western_score": -0.71,
           "trend_score": 1.35,
           "volatility_level": 3,
           "confluence_status": "高波分歧",
@@ -363,9 +363,9 @@
         },
         {
           "date": "2027-01-12",
-          "eastern_score": 3.23,
+          "eastern_score": 3.25,
           "western_score": -0.0,
-          "trend_score": 1.61,
+          "trend_score": 1.62,
           "volatility_level": 2,
           "confluence_status": "中性",
           "raw_factors": {
@@ -879,7 +879,7 @@
       "atr_pct": 2.08,
       "percentile_52w": 0.5768,
       "regime_52w": "中轴区",
-      "eastern_score": 2.62,
+      "eastern_score": 2.63,
       "western_score": -0.58,
       "trend_score": 1.02,
       "volatility_level": 3,
@@ -897,42 +897,42 @@
         "west_natal_transit": 0.0
       },
       "factor_contributions": {
-        "east_wuxing_flow": 0.373,
+        "east_wuxing_flow": 0.3749,
         "east_solar_term": 0.0,
-        "east_clash_break": 0.5312,
-        "east_hexagram_xiu": 0.5929,
-        "east_qimen": 0.3625,
-        "west_outer_aspect": 0.5208,
-        "west_inner_station": -0.1953,
+        "east_clash_break": 0.5339,
+        "east_hexagram_xiu": 0.5958,
+        "east_qimen": 0.3643,
+        "west_outer_aspect": 0.5234,
+        "west_inner_station": -0.1963,
         "west_lunation_eclipse": 0.0,
-        "west_moon_voc": -0.6986,
+        "west_moon_voc": -0.7021,
         "west_natal_transit": 0.0
       },
       "factor_weights": {
-        "east_wuxing_flow": 1.0,
-        "east_solar_term": 1.0,
-        "east_clash_break": 1.0,
-        "east_hexagram_xiu": 1.0,
-        "east_qimen": 1.0,
-        "west_outer_aspect": 1.0,
-        "west_inner_station": 1.0,
-        "west_lunation_eclipse": 1.0,
-        "west_moon_voc": 1.0,
-        "west_natal_transit": 1.0
+        "east_wuxing_flow": 1.005,
+        "east_solar_term": 1.005,
+        "east_clash_break": 1.005,
+        "east_hexagram_xiu": 1.005,
+        "east_qimen": 1.005,
+        "west_outer_aspect": 1.005,
+        "west_inner_station": 1.005,
+        "west_lunation_eclipse": 0.9548,
+        "west_moon_voc": 1.005,
+        "west_natal_transit": 1.005
       },
       "applied_rules": [],
       "turning_days": [
         {
           "date": "2027-01-03",
           "volatility_level": 4,
-          "trend_score": -1.31,
+          "trend_score": -1.32,
           "confluence_status": "高波分歧"
         }
       ],
       "daily_series": [
         {
           "date": "2026-12-30",
-          "eastern_score": 2.62,
+          "eastern_score": 2.63,
           "western_score": -0.58,
           "trend_score": 1.02,
           "volatility_level": 3,
@@ -952,9 +952,9 @@
         },
         {
           "date": "2026-12-31",
-          "eastern_score": 0.56,
-          "western_score": 2.14,
-          "trend_score": 1.35,
+          "eastern_score": 0.57,
+          "western_score": 2.15,
+          "trend_score": 1.36,
           "volatility_level": 1,
           "confluence_status": "中性",
           "raw_factors": {
@@ -972,9 +972,9 @@
         },
         {
           "date": "2027-01-01",
-          "eastern_score": 0.9,
-          "western_score": 2.02,
-          "trend_score": 1.46,
+          "eastern_score": 0.91,
+          "western_score": 2.03,
+          "trend_score": 1.47,
           "volatility_level": 1,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -993,7 +993,7 @@
         {
           "date": "2027-01-02",
           "eastern_score": 0.38,
-          "western_score": 1.11,
+          "western_score": 1.12,
           "trend_score": 0.75,
           "volatility_level": 2,
           "confluence_status": "中性",
@@ -1012,9 +1012,9 @@
         },
         {
           "date": "2027-01-03",
-          "eastern_score": -3.21,
+          "eastern_score": -3.23,
           "western_score": -0.53,
-          "trend_score": -1.31,
+          "trend_score": -1.32,
           "volatility_level": 4,
           "confluence_status": "高波分歧",
           "raw_factors": {
@@ -1072,8 +1072,8 @@
         },
         {
           "date": "2027-01-06",
-          "eastern_score": 3.81,
-          "western_score": 1.17,
+          "eastern_score": 3.82,
+          "western_score": 1.16,
           "trend_score": 2.49,
           "volatility_level": 2,
           "confluence_status": "多头共振",
@@ -1093,8 +1093,8 @@
         {
           "date": "2027-01-07",
           "eastern_score": 0.35,
-          "western_score": 2.09,
-          "trend_score": 1.22,
+          "western_score": 2.06,
+          "trend_score": 1.21,
           "volatility_level": 2,
           "confluence_status": "中性",
           "raw_factors": {
@@ -1113,8 +1113,8 @@
         {
           "date": "2027-01-08",
           "eastern_score": 1.32,
-          "western_score": 1.3,
-          "trend_score": 0.92,
+          "western_score": 1.29,
+          "trend_score": 0.91,
           "volatility_level": 3,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -1132,8 +1132,8 @@
         },
         {
           "date": "2027-01-09",
-          "eastern_score": -1.14,
-          "western_score": 0.25,
+          "eastern_score": -1.15,
+          "western_score": 0.26,
           "trend_score": -0.44,
           "volatility_level": 3,
           "confluence_status": "中性",
@@ -1152,7 +1152,7 @@
         },
         {
           "date": "2027-01-10",
-          "eastern_score": 2.95,
+          "eastern_score": 2.96,
           "western_score": 0.03,
           "trend_score": 1.49,
           "volatility_level": 2,
@@ -1172,9 +1172,9 @@
         },
         {
           "date": "2027-01-11",
-          "eastern_score": 0.92,
+          "eastern_score": 0.93,
           "western_score": -0.26,
-          "trend_score": 0.33,
+          "trend_score": 0.34,
           "volatility_level": 2,
           "confluence_status": "中性",
           "raw_factors": {
@@ -1192,7 +1192,7 @@
         },
         {
           "date": "2027-01-12",
-          "eastern_score": 3.45,
+          "eastern_score": 3.46,
           "western_score": 0.51,
           "trend_score": 1.98,
           "volatility_level": 2,
@@ -1704,14 +1704,14 @@
         "Venus",
         "Saturn"
       ],
-      "close": 3561.0,
-      "ret_1d_pct": -1.17,
+      "close": 3558.8,
+      "ret_1d_pct": -1.23,
       "atr_pct": 2.53,
-      "percentile_52w": 0.0628,
+      "percentile_52w": 0.0618,
       "regime_52w": "低位区",
-      "eastern_score": 2.34,
-      "western_score": -1.65,
-      "trend_score": 0.79,
+      "eastern_score": 2.35,
+      "western_score": -1.66,
+      "trend_score": 0.8,
       "volatility_level": 3,
       "confluence_status": "高波分歧",
       "raw_factors": {
@@ -1727,28 +1727,28 @@
         "west_natal_transit": -0.2574
       },
       "factor_contributions": {
-        "east_wuxing_flow": 0.135,
+        "east_wuxing_flow": 0.1357,
         "east_solar_term": 0.0,
-        "east_clash_break": 0.5312,
-        "east_hexagram_xiu": 0.5929,
-        "east_qimen": 0.3625,
-        "west_outer_aspect": 0.2694,
-        "west_inner_station": -0.1883,
+        "east_clash_break": 0.5339,
+        "east_hexagram_xiu": 0.5958,
+        "east_qimen": 0.3643,
+        "west_outer_aspect": 0.2707,
+        "west_inner_station": -0.1892,
         "west_lunation_eclipse": 0.0,
-        "west_moon_voc": -0.9231,
-        "west_natal_transit": -0.2574
+        "west_moon_voc": -0.9277,
+        "west_natal_transit": -0.2587
       },
       "factor_weights": {
-        "east_wuxing_flow": 1.0,
-        "east_solar_term": 1.0,
-        "east_clash_break": 1.0,
-        "east_hexagram_xiu": 1.0,
-        "east_qimen": 1.0,
-        "west_outer_aspect": 1.0,
-        "west_inner_station": 1.0,
-        "west_lunation_eclipse": 1.0,
-        "west_moon_voc": 1.0,
-        "west_natal_transit": 1.0
+        "east_wuxing_flow": 1.005,
+        "east_solar_term": 1.005,
+        "east_clash_break": 1.005,
+        "east_hexagram_xiu": 1.005,
+        "east_qimen": 1.005,
+        "west_outer_aspect": 1.005,
+        "west_inner_station": 1.005,
+        "west_lunation_eclipse": 0.9548,
+        "west_moon_voc": 1.005,
+        "west_natal_transit": 1.005
       },
       "applied_rules": [],
       "turning_days": [
@@ -1762,9 +1762,9 @@
       "daily_series": [
         {
           "date": "2026-12-30",
-          "eastern_score": 2.34,
-          "western_score": -1.65,
-          "trend_score": 0.79,
+          "eastern_score": 2.35,
+          "western_score": -1.66,
+          "trend_score": 0.8,
           "volatility_level": 3,
           "confluence_status": "高波分歧",
           "raw_factors": {
@@ -1803,7 +1803,7 @@
         {
           "date": "2027-01-01",
           "eastern_score": 1.07,
-          "western_score": 1.55,
+          "western_score": 1.56,
           "trend_score": 1.76,
           "volatility_level": 1,
           "confluence_status": "多头共振",
@@ -1842,8 +1842,8 @@
         },
         {
           "date": "2027-01-03",
-          "eastern_score": -3.7,
-          "western_score": 0.29,
+          "eastern_score": -3.71,
+          "western_score": 0.3,
           "trend_score": -1.19,
           "volatility_level": 4,
           "confluence_status": "高波分歧",
@@ -1862,9 +1862,9 @@
         },
         {
           "date": "2027-01-04",
-          "eastern_score": 2.17,
-          "western_score": 0.85,
-          "trend_score": 1.96,
+          "eastern_score": 2.18,
+          "western_score": 0.86,
+          "trend_score": 1.97,
           "volatility_level": 2,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -1882,9 +1882,9 @@
         },
         {
           "date": "2027-01-05",
-          "eastern_score": 1.04,
+          "eastern_score": 1.05,
           "western_score": 0.75,
-          "trend_score": 1.34,
+          "trend_score": 1.35,
           "volatility_level": 3,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -1902,9 +1902,9 @@
         },
         {
           "date": "2027-01-06",
-          "eastern_score": 3.88,
-          "western_score": 0.55,
-          "trend_score": 2.67,
+          "eastern_score": 3.89,
+          "western_score": 0.53,
+          "trend_score": 2.66,
           "volatility_level": 2,
           "confluence_status": "中性",
           "raw_factors": {
@@ -1923,8 +1923,8 @@
         {
           "date": "2027-01-07",
           "eastern_score": -0.03,
-          "western_score": 1.99,
-          "trend_score": 1.43,
+          "western_score": 1.96,
+          "trend_score": 1.42,
           "volatility_level": 3,
           "confluence_status": "高波分歧",
           "raw_factors": {
@@ -1943,7 +1943,7 @@
         {
           "date": "2027-01-08",
           "eastern_score": 0.51,
-          "western_score": 1.28,
+          "western_score": 1.27,
           "trend_score": 1.34,
           "volatility_level": 3,
           "confluence_status": "中性",
@@ -1982,8 +1982,8 @@
         },
         {
           "date": "2027-01-10",
-          "eastern_score": 3.3,
-          "western_score": -0.18,
+          "eastern_score": 3.31,
+          "western_score": -0.19,
           "trend_score": 2.01,
           "volatility_level": 3,
           "confluence_status": "高波分歧",
@@ -2022,9 +2022,9 @@
         },
         {
           "date": "2027-01-12",
-          "eastern_score": 3.33,
+          "eastern_score": 3.34,
           "western_score": -0.22,
-          "trend_score": 2.0,
+          "trend_score": 2.01,
           "volatility_level": 3,
           "confluence_status": "高波分歧",
           "raw_factors": {
@@ -2519,8 +2519,8 @@
           "open": 3558.7,
           "high": 3567.3,
           "low": 3541.3,
-          "close": 3561.0,
-          "volume": 12572.0
+          "close": 3558.8,
+          "volume": 15038.0
         }
       ]
     },
@@ -2534,14 +2534,14 @@
         "Pluto",
         "Neptune"
       ],
-      "close": 48097.7617,
-      "ret_1d_pct": -1.77,
-      "atr_pct": 4.45,
-      "percentile_52w": 0.1269,
+      "close": 47942.5703,
+      "ret_1d_pct": -2.09,
+      "atr_pct": 4.5,
+      "percentile_52w": 0.1242,
       "regime_52w": "低位区",
       "eastern_score": 2.48,
-      "western_score": -0.01,
-      "trend_score": 1.69,
+      "western_score": -0.02,
+      "trend_score": 1.68,
       "volatility_level": 3,
       "confluence_status": "高波分歧",
       "raw_factors": {
@@ -2557,41 +2557,41 @@
         "west_natal_transit": -0.0702
       },
       "factor_contributions": {
-        "east_wuxing_flow": 0.2579,
+        "east_wuxing_flow": 0.2586,
         "east_solar_term": 0.0,
-        "east_clash_break": 0.5312,
-        "east_hexagram_xiu": 0.5929,
-        "east_qimen": 0.3625,
-        "west_outer_aspect": 0.5208,
-        "west_inner_station": -0.0906,
+        "east_clash_break": 0.5487,
+        "east_hexagram_xiu": 0.5797,
+        "east_qimen": 0.3575,
+        "west_outer_aspect": 0.5136,
+        "west_inner_station": -0.0909,
         "west_lunation_eclipse": 0.0,
-        "west_moon_voc": -0.3634,
-        "west_natal_transit": -0.0702
+        "west_moon_voc": -0.3644,
+        "west_natal_transit": -0.0704
       },
       "factor_weights": {
-        "east_wuxing_flow": 1.0,
-        "east_solar_term": 1.0,
-        "east_clash_break": 1.0,
-        "east_hexagram_xiu": 1.0,
-        "east_qimen": 1.0,
-        "west_outer_aspect": 1.0,
-        "west_inner_station": 1.0,
-        "west_lunation_eclipse": 1.0,
-        "west_moon_voc": 1.0,
-        "west_natal_transit": 1.0
+        "east_wuxing_flow": 1.0028,
+        "east_solar_term": 1.0028,
+        "east_clash_break": 1.0329,
+        "east_hexagram_xiu": 0.9778,
+        "east_qimen": 0.9861,
+        "west_outer_aspect": 0.9861,
+        "west_inner_station": 1.0028,
+        "west_lunation_eclipse": 1.0028,
+        "west_moon_voc": 1.0028,
+        "west_natal_transit": 1.0028
       },
       "applied_rules": [],
       "turning_days": [
         {
           "date": "2027-01-03",
           "volatility_level": 5,
-          "trend_score": -0.67,
+          "trend_score": -0.24,
           "confluence_status": "高波分歧"
         },
         {
           "date": "2027-01-09",
           "volatility_level": 4,
-          "trend_score": 0.49,
+          "trend_score": 0.46,
           "confluence_status": "高波分歧"
         }
       ],
@@ -2599,8 +2599,8 @@
         {
           "date": "2026-12-30",
           "eastern_score": 2.48,
-          "western_score": -0.01,
-          "trend_score": 1.69,
+          "western_score": -0.02,
+          "trend_score": 1.68,
           "volatility_level": 3,
           "confluence_status": "高波分歧",
           "raw_factors": {
@@ -2619,7 +2619,7 @@
         {
           "date": "2026-12-31",
           "eastern_score": 0.38,
-          "western_score": 1.41,
+          "western_score": 1.4,
           "trend_score": 1.34,
           "volatility_level": 2,
           "confluence_status": "中性",
@@ -2638,9 +2638,9 @@
         },
         {
           "date": "2027-01-01",
-          "eastern_score": 1.18,
-          "western_score": 0.89,
-          "trend_score": 1.48,
+          "eastern_score": 1.23,
+          "western_score": 0.88,
+          "trend_score": 1.5,
           "volatility_level": 2,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -2658,11 +2658,11 @@
         },
         {
           "date": "2027-01-02",
-          "eastern_score": 0.64,
-          "western_score": 1.49,
+          "eastern_score": 0.65,
+          "western_score": 1.48,
           "trend_score": 1.51,
           "volatility_level": 2,
-          "confluence_status": "中性",
+          "confluence_status": "多头共振",
           "raw_factors": {
             "east_wuxing_flow": 0.3872,
             "east_solar_term": 0.0,
@@ -2678,9 +2678,9 @@
         },
         {
           "date": "2027-01-03",
-          "eastern_score": -3.14,
-          "western_score": 1.23,
-          "trend_score": -0.67,
+          "eastern_score": -3.19,
+          "western_score": 1.22,
+          "trend_score": -0.24,
           "volatility_level": 5,
           "confluence_status": "高波分歧",
           "raw_factors": {
@@ -2698,9 +2698,9 @@
         },
         {
           "date": "2027-01-04",
-          "eastern_score": 2.29,
-          "western_score": 1.49,
-          "trend_score": 2.34,
+          "eastern_score": 2.24,
+          "western_score": 1.48,
+          "trend_score": 2.31,
           "volatility_level": 3,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -2718,9 +2718,9 @@
         },
         {
           "date": "2027-01-05",
-          "eastern_score": 1.38,
-          "western_score": 1.27,
-          "trend_score": 1.77,
+          "eastern_score": 1.34,
+          "western_score": 1.26,
+          "trend_score": 1.75,
           "volatility_level": 3,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -2738,8 +2738,8 @@
         },
         {
           "date": "2027-01-06",
-          "eastern_score": 4.01,
-          "western_score": 0.72,
+          "eastern_score": 4.02,
+          "western_score": 0.71,
           "trend_score": 2.81,
           "volatility_level": 2,
           "confluence_status": "多头共振",
@@ -2758,9 +2758,9 @@
         },
         {
           "date": "2027-01-07",
-          "eastern_score": 0.27,
+          "eastern_score": 0.25,
           "western_score": 2.03,
-          "trend_score": 1.6,
+          "trend_score": 1.59,
           "volatility_level": 3,
           "confluence_status": "中性",
           "raw_factors": {
@@ -2778,9 +2778,9 @@
         },
         {
           "date": "2027-01-08",
-          "eastern_score": 1.26,
+          "eastern_score": 1.3,
           "western_score": 1.71,
-          "trend_score": 1.93,
+          "trend_score": 1.95,
           "volatility_level": 3,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -2798,9 +2798,9 @@
         },
         {
           "date": "2027-01-09",
-          "eastern_score": -1.17,
+          "eastern_score": -1.22,
           "western_score": 1.24,
-          "trend_score": 0.49,
+          "trend_score": 0.46,
           "volatility_level": 4,
           "confluence_status": "高波分歧",
           "raw_factors": {
@@ -2818,9 +2818,9 @@
         },
         {
           "date": "2027-01-10",
-          "eastern_score": 2.92,
-          "western_score": 0.49,
-          "trend_score": 2.16,
+          "eastern_score": 2.9,
+          "western_score": 0.48,
+          "trend_score": 2.14,
           "volatility_level": 2,
           "confluence_status": "中性",
           "raw_factors": {
@@ -2838,9 +2838,9 @@
         },
         {
           "date": "2027-01-11",
-          "eastern_score": 1.05,
-          "western_score": -0.17,
-          "trend_score": 0.89,
+          "eastern_score": 1.08,
+          "western_score": -0.18,
+          "trend_score": 0.9,
           "volatility_level": 3,
           "confluence_status": "中性",
           "raw_factors": {
@@ -2858,9 +2858,9 @@
         },
         {
           "date": "2027-01-12",
-          "eastern_score": 3.52,
-          "western_score": 0.77,
-          "trend_score": 2.6,
+          "eastern_score": 3.51,
+          "western_score": 0.76,
+          "trend_score": 2.58,
           "volatility_level": 2,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -3354,9 +3354,9 @@
           "date": "2026-12-30",
           "open": 48033.7227,
           "high": 48373.6172,
-          "low": 47949.4375,
-          "close": 48097.7617,
-          "volume": 18613104640.0
+          "low": 47681.3867,
+          "close": 47942.5703,
+          "volume": 18596282368.0
         }
       ]
     },
@@ -3370,14 +3370,14 @@
         "Mars",
         "Pluto"
       ],
-      "close": 78.37,
-      "ret_1d_pct": -1.9,
-      "atr_pct": 3.46,
-      "percentile_52w": 0.3548,
-      "regime_52w": "中轴区",
-      "eastern_score": 2.28,
-      "western_score": 0.14,
-      "trend_score": 1.21,
+      "close": 77.96,
+      "ret_1d_pct": -2.42,
+      "atr_pct": 3.5,
+      "percentile_52w": 0.3484,
+      "regime_52w": "偏低区",
+      "eastern_score": 2.26,
+      "western_score": 0.11,
+      "trend_score": 1.18,
       "volatility_level": 2,
       "confluence_status": "中性",
       "raw_factors": {
@@ -3393,50 +3393,50 @@
         "west_natal_transit": -0.0962
       },
       "factor_contributions": {
-        "east_wuxing_flow": 0.0854,
+        "east_wuxing_flow": 0.0824,
         "east_solar_term": 0.0,
-        "east_clash_break": 0.5312,
-        "east_hexagram_xiu": 0.5929,
-        "east_qimen": 0.3625,
-        "west_outer_aspect": 0.5208,
-        "west_inner_station": 0.0814,
+        "east_clash_break": 0.5393,
+        "east_hexagram_xiu": 0.5718,
+        "east_qimen": 0.368,
+        "west_outer_aspect": 0.5023,
+        "west_inner_station": 0.0826,
         "west_lunation_eclipse": 0.0,
-        "west_moon_voc": -0.4159,
-        "west_natal_transit": -0.0962
+        "west_moon_voc": -0.4222,
+        "west_natal_transit": -0.0928
       },
       "factor_weights": {
-        "east_wuxing_flow": 1.0,
-        "east_solar_term": 1.0,
-        "east_clash_break": 1.0,
-        "east_hexagram_xiu": 1.0,
-        "east_qimen": 1.0,
-        "west_outer_aspect": 1.0,
-        "west_inner_station": 1.0,
-        "west_lunation_eclipse": 1.0,
-        "west_moon_voc": 1.0,
-        "west_natal_transit": 1.0
+        "east_wuxing_flow": 0.9645,
+        "east_solar_term": 1.0152,
+        "east_clash_break": 1.0152,
+        "east_hexagram_xiu": 0.9645,
+        "east_qimen": 1.0152,
+        "west_outer_aspect": 0.9645,
+        "west_inner_station": 1.0152,
+        "west_lunation_eclipse": 1.066,
+        "west_moon_voc": 1.0152,
+        "west_natal_transit": 0.9645
       },
       "applied_rules": [],
       "turning_days": [
         {
           "date": "2027-01-03",
           "volatility_level": 4,
-          "trend_score": -0.87,
+          "trend_score": -0.91,
           "confluence_status": "高波分歧"
         },
         {
           "date": "2027-01-09",
           "volatility_level": 4,
-          "trend_score": 0.16,
+          "trend_score": 0.11,
           "confluence_status": "高波分歧"
         }
       ],
       "daily_series": [
         {
           "date": "2026-12-30",
-          "eastern_score": 2.28,
-          "western_score": 0.14,
-          "trend_score": 1.21,
+          "eastern_score": 2.26,
+          "western_score": 0.11,
+          "trend_score": 1.18,
           "volatility_level": 2,
           "confluence_status": "中性",
           "raw_factors": {
@@ -3454,9 +3454,9 @@
         },
         {
           "date": "2026-12-31",
-          "eastern_score": 0.12,
-          "western_score": 2.16,
-          "trend_score": 1.14,
+          "eastern_score": 0.06,
+          "western_score": 2.15,
+          "trend_score": 1.1,
           "volatility_level": 1,
           "confluence_status": "中性",
           "raw_factors": {
@@ -3475,8 +3475,8 @@
         {
           "date": "2027-01-01",
           "eastern_score": 1.02,
-          "western_score": 1.84,
-          "trend_score": 1.43,
+          "western_score": 1.81,
+          "trend_score": 1.42,
           "volatility_level": 1,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -3494,9 +3494,9 @@
         },
         {
           "date": "2027-01-02",
-          "eastern_score": 0.78,
-          "western_score": 1.95,
-          "trend_score": 1.36,
+          "eastern_score": 0.76,
+          "western_score": 1.91,
+          "trend_score": 1.33,
           "volatility_level": 1,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -3514,9 +3514,9 @@
         },
         {
           "date": "2027-01-03",
-          "eastern_score": -3.12,
-          "western_score": 1.39,
-          "trend_score": -0.87,
+          "eastern_score": -3.16,
+          "western_score": 1.34,
+          "trend_score": -0.91,
           "volatility_level": 4,
           "confluence_status": "高波分歧",
           "raw_factors": {
@@ -3534,9 +3534,9 @@
         },
         {
           "date": "2027-01-04",
-          "eastern_score": 1.88,
-          "western_score": 1.42,
-          "trend_score": 1.65,
+          "eastern_score": 1.86,
+          "western_score": 1.36,
+          "trend_score": 1.61,
           "volatility_level": 3,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -3554,9 +3554,9 @@
         },
         {
           "date": "2027-01-05",
-          "eastern_score": 0.5,
-          "western_score": 1.87,
-          "trend_score": 1.19,
+          "eastern_score": 0.47,
+          "western_score": 1.82,
+          "trend_score": 1.15,
           "volatility_level": 3,
           "confluence_status": "中性",
           "raw_factors": {
@@ -3574,9 +3574,9 @@
         },
         {
           "date": "2027-01-06",
-          "eastern_score": 3.78,
-          "western_score": 1.63,
-          "trend_score": 2.71,
+          "eastern_score": 3.77,
+          "western_score": 1.58,
+          "trend_score": 2.67,
           "volatility_level": 2,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -3594,11 +3594,11 @@
         },
         {
           "date": "2027-01-07",
-          "eastern_score": 0.02,
-          "western_score": 2.82,
-          "trend_score": 1.42,
-          "volatility_level": 2,
-          "confluence_status": "中性",
+          "eastern_score": -0.05,
+          "western_score": 2.81,
+          "trend_score": 1.38,
+          "volatility_level": 3,
+          "confluence_status": "高波分歧",
           "raw_factors": {
             "east_wuxing_flow": 0.0431,
             "east_solar_term": 0.0,
@@ -3614,9 +3614,9 @@
         },
         {
           "date": "2027-01-08",
-          "eastern_score": 1.3,
-          "western_score": 2.53,
-          "trend_score": 1.92,
+          "eastern_score": 1.29,
+          "western_score": 2.5,
+          "trend_score": 1.9,
           "volatility_level": 3,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -3634,9 +3634,9 @@
         },
         {
           "date": "2027-01-09",
-          "eastern_score": -1.43,
-          "western_score": 1.75,
-          "trend_score": 0.16,
+          "eastern_score": -1.46,
+          "western_score": 1.68,
+          "trend_score": 0.11,
           "volatility_level": 4,
           "confluence_status": "高波分歧",
           "raw_factors": {
@@ -3655,8 +3655,8 @@
         {
           "date": "2027-01-10",
           "eastern_score": 2.52,
-          "western_score": 1.22,
-          "trend_score": 1.87,
+          "western_score": 1.12,
+          "trend_score": 1.82,
           "volatility_level": 2,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -3674,9 +3674,9 @@
         },
         {
           "date": "2027-01-11",
-          "eastern_score": 0.85,
-          "western_score": 1.48,
-          "trend_score": 1.17,
+          "eastern_score": 0.82,
+          "western_score": 1.38,
+          "trend_score": 1.1,
           "volatility_level": 3,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -3694,9 +3694,9 @@
         },
         {
           "date": "2027-01-12",
-          "eastern_score": 3.4,
-          "western_score": 2.18,
-          "trend_score": 2.79,
+          "eastern_score": 3.39,
+          "western_score": 2.1,
+          "trend_score": 2.75,
           "volatility_level": 2,
           "confluence_status": "多头共振",
           "raw_factors": {
@@ -4190,9 +4190,9 @@
           "date": "2026-12-29",
           "open": 78.77,
           "high": 78.85,
-          "low": 78.16,
-          "close": 78.37,
-          "volume": 7904.0
+          "low": 77.88,
+          "close": 77.96,
+          "volume": 11053.0
         }
       ]
     }
@@ -4208,7 +4208,7 @@
       "voc_hours": 0.0,
       "avg_vol": 2.8,
       "max_vol": 3,
-      "avg_trend": 1.09,
+      "avg_trend": 1.08,
       "markers": [],
       "per_asset_vol": {
         "SPX": 3,
@@ -4268,7 +4268,7 @@
       "voc_hours": 0.0,
       "avg_vol": 1.4,
       "max_vol": 2,
-      "avg_trend": 1.1,
+      "avg_trend": 1.09,
       "markers": [],
       "per_asset_vol": {
         "SPX": 1,
@@ -4288,7 +4288,7 @@
       "voc_hours": 7.39,
       "avg_vol": 4.4,
       "max_vol": 5,
-      "avg_trend": -1.08,
+      "avg_trend": -1.0,
       "markers": [
         {
           "icon": "⚠️",
@@ -4319,7 +4319,7 @@
       "voc_hours": 0.0,
       "avg_vol": 2.8,
       "max_vol": 3,
-      "avg_trend": 1.82,
+      "avg_trend": 1.81,
       "markers": [],
       "per_asset_vol": {
         "SPX": 3,
@@ -4339,7 +4339,7 @@
       "voc_hours": 0.0,
       "avg_vol": 3.0,
       "max_vol": 3,
-      "avg_trend": 1.16,
+      "avg_trend": 1.15,
       "markers": [
         {
           "icon": "⚡",
@@ -4365,7 +4365,7 @@
       "voc_hours": 0.0,
       "avg_vol": 2.0,
       "max_vol": 2,
-      "avg_trend": 2.53,
+      "avg_trend": 2.52,
       "markers": [],
       "per_asset_vol": {
         "SPX": 2,
@@ -4383,9 +4383,9 @@
       "zhishi": "死门",
       "moon_sign": "摩羯",
       "voc_hours": 0.0,
-      "avg_vol": 2.4,
+      "avg_vol": 2.6,
       "max_vol": 3,
-      "avg_trend": 1.37,
+      "avg_trend": 1.35,
       "markers": [
         {
           "icon": "🌑",
@@ -4398,7 +4398,7 @@
         "NDX": 2,
         "GOLD": 3,
         "BTC": 3,
-        "WTI": 2
+        "WTI": 3
       }
     },
     {
@@ -4411,7 +4411,7 @@
       "voc_hours": 7.5,
       "avg_vol": 3.0,
       "max_vol": 3,
-      "avg_trend": 1.47,
+      "avg_trend": 1.46,
       "markers": [
         {
           "icon": "⚠️",
@@ -4437,7 +4437,7 @@
       "voc_hours": 0.0,
       "avg_vol": 3.4,
       "max_vol": 4,
-      "avg_trend": -0.03,
+      "avg_trend": -0.05,
       "markers": [
         {
           "icon": "↺",
@@ -4468,7 +4468,7 @@
       "voc_hours": 0.0,
       "avg_vol": 2.4,
       "max_vol": 3,
-      "avg_trend": 1.78,
+      "avg_trend": 1.76,
       "markers": [
         {
           "icon": "↺",
@@ -4494,7 +4494,7 @@
       "voc_hours": 0.0,
       "avg_vol": 2.4,
       "max_vol": 3,
-      "avg_trend": 0.48,
+      "avg_trend": 0.47,
       "markers": [
         {
           "icon": "↺",
@@ -4520,7 +4520,7 @@
       "voc_hours": 0.0,
       "avg_vol": 2.2,
       "max_vol": 3,
-      "avg_trend": 2.2,
+      "avg_trend": 2.19,
       "markers": [],
       "per_asset_vol": {
         "SPX": 2,

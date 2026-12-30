@@ -1,5 +1,5 @@
 {
-  "fetched_utc": "2026-12-30T03:37:41.178276+00:00",
+  "fetched_utc": "2026-12-30T04:43:40.190888+00:00",
   "assets": {
     "^GSPC": {
       "source": "yfinance",
@@ -1000,17 +1000,17 @@
     "GC=F": {
       "source": "yfinance",
       "last_date": "2026-12-29",
-      "close": 3561.0,
-      "ret_1d_pct": -1.17,
-      "ret_5d_pct": -2.06,
-      "ret_20d_pct": -2.86,
+      "close": 3558.8,
+      "ret_1d_pct": -1.23,
+      "ret_5d_pct": -2.12,
+      "ret_20d_pct": -2.92,
       "atr_14": 90.0571,
       "atr_pct": 2.53,
-      "rv_daily_pct": 1.39,
-      "rv_ann_pct": 22.11,
+      "rv_daily_pct": 1.4,
+      "rv_ann_pct": 22.15,
       "high_52w": 5586.2002,
       "low_52w": 3425.2,
-      "percentile_52w": 0.0628,
+      "percentile_52w": 0.0618,
       "regime_52w": "低位区",
       "klines": [
         {
@@ -1490,25 +1490,25 @@
           "open": 3558.7,
           "high": 3567.3,
           "low": 3541.3,
-          "close": 3561.0,
-          "volume": 12572.0
+          "close": 3558.8,
+          "volume": 15038.0
         }
       ]
     },
     "BTC-USD": {
       "source": "yfinance",
       "last_date": "2026-12-30",
-      "close": 48097.7617,
-      "ret_1d_pct": -1.77,
-      "ret_5d_pct": -2.22,
-      "ret_20d_pct": -4.61,
-      "atr_14": 2139.9448,
-      "atr_pct": 4.45,
-      "rv_daily_pct": 3.09,
-      "rv_ann_pct": 49.04,
+      "close": 47942.5703,
+      "ret_1d_pct": -2.09,
+      "ret_5d_pct": -2.53,
+      "ret_20d_pct": -4.91,
+      "atr_14": 2159.0912,
+      "atr_pct": 4.5,
+      "rv_daily_pct": 3.1,
+      "rv_ann_pct": 49.19,
       "high_52w": 97860.6016,
       "low_52w": 40863.9297,
-      "percentile_52w": 0.1269,
+      "percentile_52w": 0.1242,
       "regime_52w": "低位区",
       "klines": [
         {
@@ -1987,27 +1987,27 @@
           "date": "2026-12-30",
           "open": 48033.7227,
           "high": 48373.6172,
-          "low": 47949.4375,
-          "close": 48097.7617,
-          "volume": 18613104640.0
+          "low": 47681.3867,
+          "close": 47942.5703,
+          "volume": 18596282368.0
         }
       ]
     },
     "CL=F": {
       "source": "yfinance",
       "last_date": "2026-12-29",
-      "close": 78.37,
-      "ret_1d_pct": -1.9,
-      "ret_5d_pct": -4.36,
-      "ret_20d_pct": -4.89,
-      "atr_14": 2.7086,
-      "atr_pct": 3.46,
-      "rv_daily_pct": 2.6,
-      "rv_ann_pct": 41.3,
+      "close": 77.96,
+      "ret_1d_pct": -2.42,
+      "ret_5d_pct": -4.86,
+      "ret_20d_pct": -5.39,
+      "atr_14": 2.7286,
+      "atr_pct": 3.5,
+      "rv_daily_pct": 2.62,
+      "rv_ann_pct": 41.62,
       "high_52w": 119.48,
       "low_52w": 55.76,
-      "percentile_52w": 0.3548,
-      "regime_52w": "中轴区",
+      "percentile_52w": 0.3484,
+      "regime_52w": "偏低区",
       "klines": [
         {
           "date": "2026-10-05",
@@ -2485,9 +2485,9 @@
           "date": "2026-12-29",
           "open": 78.77,
           "high": 78.85,
-          "low": 78.16,
-          "close": 78.37,
-          "volume": 7904.0
+          "low": 77.88,
+          "close": 77.96,
+          "volume": 11053.0
         }
       ]
     }
