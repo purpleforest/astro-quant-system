@@ -1,0 +1,9 @@
+lunar-python>=1.4.0
+pyswisseph>=2.10.3.2
+skyfield>=1.49
+yfinance>=0.2.54
+pandas>=2.2.0
+numpy>=1.26.0
+python-dotenv>=1.0.1
+tzdata>=2024.1
+requests>=2.32.0

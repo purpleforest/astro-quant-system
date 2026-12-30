@@ -1,0 +1,128 @@
+name: Daily Astro-Quant Analysis & Pages Deploy
+
+on:
+  schedule:
+    # 22:00 America/Vancouver = 05:00 UTC (PDT) / 06:00 UTC (PST)
+    # DST gate step ensures exact 22:00 Vancouver execution year-round.
+    - cron: "0 5,6 * * *"
+  workflow_dispatch:
+    inputs:
+      period:
+        description: "Forecast period"
+        required: false
+        default: "daily"
+        type: choice
+        options:
+          - daily
+          - weekly
+          - monthly
+          - yearly
+      target_date:
+        description: "Optional focus date (YYYY-MM-DD)"
+        required: false
+        default: ""
+      send_email:
+        description: "Send email notification"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "astro-quant-pages"
+  cancel-in-progress: false
+
+jobs:
+  forecast-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check America/Vancouver 22:00 DST Gate
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          CUR_HOUR=$(TZ="America/Vancouver" date +%H)
+          echo "Current America/Vancouver hour: $CUR_HOUR"
+          if [ "$CUR_HOUR" = "22" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install dependencies
+        if: steps.gate.outputs.run == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Run Forecast & Email Push
+        if: steps.gate.outputs.run == 'true'
+        env:
+          ASTRO_TZ: America/Vancouver
+          SMTP_HOST: ${{ secrets.SMTP_HOST || 'smtp.gmail.com' }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          PAGES_BASE_URL: ${{ secrets.PAGES_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+        run: |
+          PERIOD="${{ inputs.period || 'daily' }}"
+          DATE_ARG=""
+          if [ -n "${{ inputs.target_date }}" ]; then
+            DATE_ARG="--date ${{ inputs.target_date }}"
+          fi
+          NOTIFY_ARG="--notify"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.send_email }}" = "false" ]; then
+            NOTIFY_ARG=""
+          fi
+          python run.py forecast --period "$PERIOD" $DATE_ARG $NOTIFY_ARG
+
+          # On Sunday 22:00 PT, also generate rolling weekly outlook dashboard
+          DOW=$(TZ="America/Vancouver" date +%u)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$DOW" = "7" ]; then
+            python run.py forecast --period weekly
+          fi
+
+      - name: Commit snapshots, memory, and dashboards
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name "astro-quant-bot"
+          git config user.email "astro-quant-bot@users.noreply.github.com"
+          git add memory/ outputs/ data/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(forecast): automated daily astro-quant update ($(TZ=America/Vancouver date +%Y-%m-%d))"
+            git push
+          fi
+
+      - name: Configure GitHub Pages
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload outputs artifact to Pages
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "outputs"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/deploy-pages@v4

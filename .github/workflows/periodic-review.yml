@@ -1,0 +1,129 @@
+name: Periodic Astro-Quant Review & Self-Learning
+
+on:
+  schedule:
+    # Mon-Fri 17:00 America/Vancouver = Tue-Sat 00:00 UTC (PDT) / 01:00 UTC (PST)
+    # Python auto mode runs ONLY on Friday/week-end, month-end, or year-end US trading close.
+    - cron: "0 0,1 * * 2-6"
+  workflow_dispatch:
+    inputs:
+      review_type:
+        description: "Review type"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - weekly
+          - monthly
+          - yearly
+      as_of_date:
+        description: "Optional as-of date (YYYY-MM-DD)"
+        required: false
+        default: ""
+      force:
+        description: "Force rerun even if output exists"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "astro-quant-pages"
+  cancel-in-progress: false
+
+jobs:
+  review-and-evolve:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check America/Vancouver 17:00 DST Gate
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          CUR_HOUR=$(TZ="America/Vancouver" date +%H)
+          echo "Current America/Vancouver hour: $CUR_HOUR"
+          if [ "$CUR_HOUR" = "17" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install dependencies
+        if: steps.gate.outputs.run == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Run Periodic Review & Self-Learning
+        id: rev
+        if: steps.gate.outputs.run == 'true'
+        env:
+          ASTRO_TZ: America/Vancouver
+          SMTP_HOST: ${{ secrets.SMTP_HOST || 'smtp.gmail.com' }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          PAGES_BASE_URL: ${{ secrets.PAGES_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+        run: |
+          RTYPE="${{ inputs.review_type || 'auto' }}"
+          DATE_ARG=""
+          if [ -n "${{ inputs.as_of_date }}" ]; then
+            DATE_ARG="--date ${{ inputs.as_of_date }}"
+          fi
+          FORCE_ARG=""
+          if [ "${{ inputs.force }}" = "true" ]; then
+            FORCE_ARG="--force"
+          fi
+          OUT=$(python run.py review --type "$RTYPE" $DATE_ARG $FORCE_ARG --notify)
+          echo "$OUT"
+          if echo "$OUT" | grep -q '"status": "ok"'; then
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit evolved weights, rules, and review dashboards
+        if: steps.gate.outputs.run == 'true' && steps.rev.outputs.updated == 'true'
+        run: |
+          git config user.name "astro-quant-bot"
+          git config user.email "astro-quant-bot@users.noreply.github.com"
+          git add memory/ outputs/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(review): periodic self-learning weights update ($(TZ=America/Vancouver date +%Y-%m-%d))"
+            git push
+          fi
+
+      - name: Configure GitHub Pages
+        if: steps.gate.outputs.run == 'true' && steps.rev.outputs.updated == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload outputs artifact to Pages
+        if: steps.gate.outputs.run == 'true' && steps.rev.outputs.updated == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "outputs"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: steps.gate.outputs.run == 'true' && steps.rev.outputs.updated == 'true'
+        uses: actions/deploy-pages@v4

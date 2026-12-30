@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>周度复盘 · 2026-12-29 | 周期复盘自学习</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<style>
+:root {
+  --bg: #070b12;
+  --panel: #0f1623;
+  --panel-alt: #141d2e;
+  --border: #1f2b42;
+  --text: #e6edf7;
+  --muted: #7f91ad;
+  --bull: #10b981;
+  --bull-bg: rgba(16, 185, 129, 0.14);
+  --bear: #f43f5e;
+  --bear-bg: rgba(244, 63, 94, 0.14);
+  --warn: #f59e0b;
+  --warn-bg: rgba(245, 158, 11, 0.15);
+  --accent: #38bdf8;
+  --purple: #a78bfa;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+  padding: 14px 16px 24px;
+}
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(90deg, #0d1524 0%, #131e33 100%);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-title { font-size: 16px; font-weight: 700; letter-spacing: 0.4px; color: #f8fafc; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+  background: var(--panel-alt); border: 1px solid var(--border); color: #cbd5e1;
+  white-space: nowrap;
+}
+.pill.cyan { border-color: rgba(56,189,248,.4); color: #7dd3fc; background: rgba(56,189,248,.10); }
+.pill.amber { border-color: rgba(245,158,11,.45); color: #fcd34d; background: rgba(245,158,11,.10); }
+.pill.purple { border-color: rgba(167,139,250,.45); color: #ddd6fe; background: rgba(167,139,250,.12); }
+.pill.rose { border-color: rgba(244,63,94,.45); color: #fda4af; background: rgba(244,63,94,.12); }
+.grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 12px; margin-top: 12px; }
+@media (max-width: 1080px) { .grid-2 { grid-template-columns: 1fr; } }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+}
+.card-title { font-size: 13px; font-weight: 700; color: #f1f5f9; display: flex; align-items: center; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.tab-btn {
+  background: var(--panel-alt); color: var(--muted); border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all .15s ease;
+}
+.tab-btn:hover { color: var(--text); border-color: #33486b; }
+.tab-btn.active { background: rgba(56,189,248,.16); color: #7dd3fc; border-color: var(--accent); }
+table.matrix { width: 100%; border-collapse: collapse; }
+table.matrix th {
+  text-align: center; font-size: 11px; font-weight: 600; color: var(--muted);
+  padding: 7px 8px; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+table.matrix th:first-child { text-align: left; }
+table.matrix td {
+  text-align: center; padding: 8px; border-bottom: 1px solid rgba(31,43,66,.55);
+  white-space: nowrap;
+}
+table.matrix tbody tr { cursor: pointer; transition: background .12s; }
+table.matrix tbody tr:hover { background: rgba(56,189,248,.06); }
+table.matrix tbody tr.selected { background: rgba(56,189,248,.12); }
+.asset-cell { display: flex; align-items: center; gap: 8px; text-align: left; }
+.code-tag {
+  font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+  background: #1a263d; color: #93c5fd; border: 1px solid #293b5c;
+}
+.asset-name { font-weight: 700; color: #f8fafc; }
+.wx-tag { font-size: 10px; color: var(--muted); }
+.heat-val {
+  display: inline-block; min-width: 56px; padding: 3px 8px; border-radius: 6px;
+  font-weight: 700; font-size: 12px;
+}
+.vol-bars { display: inline-flex; gap: 3px; align-items: center; }
+.vbar { width: 7px; height: 13px; border-radius: 2px; background: #1e293b; }
+.vbar.on-1 { background: #38bdf8; }
+.vbar.on-2 { background: #22c55e; }
+.vbar.on-3 { background: #eab308; }
+.vbar.on-4 { background: #f97316; }
+.vbar.on-5 { background: #f43f5e; }
+.badge {
+  display: inline-block; padding: 3px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.3px;
+}
+.badge-bull { background: var(--bull-bg); color: #34d399; border: 1px solid rgba(16,185,129,.45); }
+.badge-bear { background: var(--bear-bg); color: #fb7185; border: 1px solid rgba(244,63,94,.45); }
+.badge-warn { background: var(--warn-bg); color: #fbbf24; border: 1px solid rgba(245,158,11,.5); }
+.badge-flat { background: rgba(148,163,184,.12); color: #94a3b8; border: 1px solid rgba(148,163,184,.3); }
+.chart-box { width: 100%; }
+.pct-wrap { display: inline-flex; align-items: center; gap: 6px; }
+.pct-track { width: 54px; height: 6px; background: #1e293b; border-radius: 3px; overflow: hidden; }
+.pct-fill { height: 100%; border-radius: 3px; }
+.gauge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 780px) { .gauge-grid { grid-template-columns: 1fr; } }
+.kpi-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+@media (max-width: 900px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+.kpi-tile {
+  background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 10px; cursor: pointer; transition: border-color .15s;
+}
+.kpi-tile.selected, .kpi-tile:hover { border-color: var(--accent); }
+.kpi-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+.kpi-metrics { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.kpi-metrics strong { color: var(--text); font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-title">⟳ 周期复盘与权重自进化面板</span>
+      <span class="pill cyan">周度复盘</span>
+      <span class="pill mono">2026-12-23 → 2026-12-29</span>
+      <span class="pill amber">历史基准校准</span>
+    </div>
+    <div class="pill-row">
+      <span class="pill purple">累计自学习 #1</span>
+      <span class='pill purple'>+BTC-USD 低位出清, 方向反向修正</span>
+    </div>
+  </div>
+
+  <!-- Module 1: Core Win-Rate Gauges -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="dot"></span>核心胜率仪表盘</div>
+      <div class="pill-row">
+        <span class="pill mono">变盘 0/2</span>
+        <span class="pill mono">方向 8/19</span>
+        <span class="pill mono">波动相关 r=+0.36</span>
+      </div>
+    </div>
+    <div class="gauge-grid">
+      <div id="gauge-tp" class="chart-box" style="height:190px;"></div>
+      <div id="gauge-dir" class="chart-box" style="height:190px;"></div>
+      <div id="gauge-vol" class="chart-box" style="height:190px;"></div>
+    </div>
+    <div class="kpi-strip" id="asset-strip"></div>
+  </div>
+
+  <!-- Module 2 & 3 -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="dot" style="background:#10b981;"></span>预测 vs 实盘叠加回测曲线</div>
+        <div class="pill-row">
+          <span class="pill" style="color:#34d399;">✓ 命中拐点</span>
+          <span class="pill" style="color:#fb7185;">✗ 失效拐点</span>
+        </div>
+      </div>
+      <div id="backtest-chart" class="chart-box" style="height:350px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="dot" style="background:#a78bfa;"></span>因子权重进化趋势 (Δ)</div>
+        <div class="pill-row">
+          <span class="pill">lr=0.05</span>
+          <span class="pill">[0.1, 2.5] 归一化</span>
+        </div>
+      </div>
+      <div id="weights-chart" class="chart-box" style="height:350px;"></div>
+    </div>
+  </div>
+
+<script>
+const REPORT = {"schema_version": 1, "generated_utc": "2026-12-30T03:38:11.652087+00:00", "review_type": "weekly", "as_of": "2026-12-29", "window_start": "2026-12-23", "window_end": "2026-12-29", "eval_mode": "walkforward_calibration", "eval_mode_zh": "历史基准校准", "overall": {"tp_hits": 0, "tp_total": 2, "tp_hit_rate": 0.0, "dir_hits": 8, "dir_total": 19, "dir_accuracy": 42.1, "vol_corr": 0.364, "review_count": 1}, "factor_labels": {"east_wuxing_flow": "东方·五行干支", "east_solar_term": "东方·节气交替", "east_clash_break": "东方·冲合破日", "east_hexagram_xiu": "东方·卦象星宿", "east_qimen": "东方·奇门遁甲", "west_outer_aspect": "西方·外星大相", "west_inner_station": "西方·内星逆停", "west_lunation_eclipse": "西方·日月食朔望", "west_moon_voc": "西方·月相空亡", "west_natal_transit": "西方·本命过境"}, "new_rules": [{"id": "auto_BTC-USD_month_break_low_52w", "asset": "BTC-USD", "condition_key": "month_break_low_52w", "condition": "月破日且处于52周低位", "trend_delta": 0.45, "vol_delta": 1, "adjustment": "低位出清, 方向反向修正", "confidence": 0.62, "source": "weekly_2026-12-29"}], "assets": [{"symbol": "^GSPC", "name_zh": "标普500", "short_code": "SPX", "bars_evaluated": 4, "tp_hits": 0, "tp_total": 0, "tp_hit_rate": null, "dir_hits": 2, "dir_total": 3, "dir_accuracy": 66.7, "vol_corr": 0.895, "factor_winrates": {"east_wuxing_flow": 50.0, "east_solar_term": null, "east_clash_break": 50.0, "east_hexagram_xiu": 50.0, "east_qimen": 50.0, "west_outer_aspect": 50.0, "west_inner_station": null, "west_lunation_eclipse": 0.0, "west_moon_voc": null, "west_natal_transit": null}, "weights_before": {"east_wuxing_flow": 1.0, "east_solar_term": 1.0, "east_clash_break": 1.0, "east_hexagram_xiu": 1.0, "east_qimen": 1.0, "west_outer_aspect": 1.0, "west_inner_station": 1.0, "west_lunation_eclipse": 1.0, "west_moon_voc": 1.0, "west_natal_transit": 1.0}, "weights_after": {"east_wuxing_flow": 1.005, "east_solar_term": 1.005, "east_clash_break": 1.005, "east_hexagram_xiu": 1.005, "east_qimen": 1.005, "west_outer_aspect": 1.005, "west_inner_station": 1.005, "west_lunation_eclipse": 0.9548, "west_moon_voc": 1.005, "west_natal_transit": 1.005}, "weights_delta": {"east_wuxing_flow": 0.005, "east_solar_term": 0.005, "east_clash_break": 0.005, "east_hexagram_xiu": 0.005, "east_qimen": 0.005, "west_outer_aspect": 0.005, "west_inner_station": 0.005, "west_lunation_eclipse": -0.0452, "west_moon_voc": 0.005, "west_natal_transit": 0.005}, "curve": [{"date": "2026-12-23", "close": 7378.4399, "ret_pct": 0.825, "atr_ratio": 0.625, "pred_trend": 0.99, "pred_vol": 3, "tp_status": null}, {"date": "2026-12-24", "close": 7430.9302, "ret_pct": 0.711, "atr_ratio": 0.48, "pred_trend": 0.59, "pred_vol": 2, "tp_status": null}, {"date": "2026-12-28", "close": 7418.9702, "ret_pct": -0.161, "atr_ratio": 0.439, "pred_trend": 0.2, "pred_vol": 2, "tp_status": null}, {"date": "2026-12-29", "close": 7393.3999, "ret_pct": -0.345, "atr_ratio": 0.361, "pred_trend": 1.82, "pred_vol": 2, "tp_status": null}]}, {"symbol": "^NDX", "name_zh": "纳斯达克", "short_code": "NDX", "bars_evaluated": 4, "tp_hits": 0, "tp_total": 0, "tp_hit_rate": null, "dir_hits": 2, "dir_total": 3, "dir_accuracy": 66.7, "vol_corr": 0.841, "factor_winrates": {"east_wuxing_flow": null, "east_solar_term": null, "east_clash_break": 50.0, "east_hexagram_xiu": 50.0, "east_qimen": 50.0, "west_outer_aspect": 50.0, "west_inner_station": null, "west_lunation_eclipse": 0.0, "west_moon_voc": null, "west_natal_transit": null}, "weights_before": {"east_wuxing_flow": 1.0, "east_solar_term": 1.0, "east_clash_break": 1.0, "east_hexagram_xiu": 1.0, "east_qimen": 1.0, "west_outer_aspect": 1.0, "west_inner_station": 1.0, "west_lunation_eclipse": 1.0, "west_moon_voc": 1.0, "west_natal_transit": 1.0}, "weights_after": {"east_wuxing_flow": 1.005, "east_solar_term": 1.005, "east_clash_break": 1.005, "east_hexagram_xiu": 1.005, "east_qimen": 1.005, "west_outer_aspect": 1.005, "west_inner_station": 1.005, "west_lunation_eclipse": 0.9548, "west_moon_voc": 1.005, "west_natal_transit": 1.005}, "weights_delta": {"east_wuxing_flow": 0.005, "east_solar_term": 0.005, "east_clash_break": 0.005, "east_hexagram_xiu": 0.005, "east_qimen": 0.005, "west_outer_aspect": 0.005, "west_inner_station": 0.005, "west_lunation_eclipse": -0.0452, "west_moon_voc": 0.005, "west_natal_transit": 0.005}, "curve": [{"date": "2026-12-23", "close": 27865.0391, "ret_pct": 1.223, "atr_ratio": 0.714, "pred_trend": 0.73, "pred_vol": 3, "tp_status": null}, {"date": "2026-12-24", "close": 28003.5098, "ret_pct": 0.497, "atr_ratio": 0.405, "pred_trend": 0.85, "pred_vol": 1, "tp_status": null}, {"date": "2026-12-28", "close": 27924.6309, "ret_pct": -0.282, "atr_ratio": 0.584, "pred_trend": 0.25, "pred_vol": 2, "tp_status": null}, {"date": "2026-12-29", "close": 27755.7695, "ret_pct": -0.605, "atr_ratio": 0.407, "pred_trend": 1.35, "pred_vol": 2, "tp_status": null}]}, {"symbol": "GC=F", "name_zh": "黄金", "short_code": "GOLD", "bars_evaluated": 4, "tp_hits": 0, "tp_total": 1, "tp_hit_rate": 0.0, "dir_hits": 2, "dir_total": 3, "dir_accuracy": 66.7, "vol_corr": -0.321, "factor_winrates": {"east_wuxing_flow": null, "east_solar_term": null, "east_clash_break": 50.0, "east_hexagram_xiu": 50.0, "east_qimen": 50.0, "west_outer_aspect": 50.0, "west_inner_station": null, "west_lunation_eclipse": 0.0, "west_moon_voc": null, "west_natal_transit": null}, "weights_before": {"east_wuxing_flow": 1.0, "east_solar_term": 1.0, "east_clash_break": 1.0, "east_hexagram_xiu": 1.0, "east_qimen": 1.0, "west_outer_aspect": 1.0, "west_inner_station": 1.0, "west_lunation_eclipse": 1.0, "west_moon_voc": 1.0, "west_natal_transit": 1.0}, "weights_after": {"east_wuxing_flow": 1.005, "east_solar_term": 1.005, "east_clash_break": 1.005, "east_hexagram_xiu": 1.005, "east_qimen": 1.005, "west_outer_aspect": 1.005, "west_inner_station": 1.005, "west_lunation_eclipse": 0.9548, "west_moon_voc": 1.005, "west_natal_transit": 1.005}, "weights_delta": {"east_wuxing_flow": 0.005, "east_solar_term": 0.005, "east_clash_break": 0.005, "east_hexagram_xiu": 0.005, "east_qimen": 0.005, "west_outer_aspect": 0.005, "west_inner_station": 0.005, "west_lunation_eclipse": -0.0452, "west_moon_voc": 0.005, "west_natal_transit": 0.005}, "curve": [{"date": "2026-12-23", "close": 3618.6001, "ret_pct": 0.313, "atr_ratio": 0.603, "pred_trend": 1.17, "pred_vol": 4, "tp_status": "miss"}, {"date": "2026-12-24", "close": 3646.7, "ret_pct": 0.777, "atr_ratio": 0.64, "pred_trend": 0.9, "pred_vol": 2, "tp_status": null}, {"date": "2026-12-28", "close": 3603.1001, "ret_pct": -1.196, "atr_ratio": 0.725, "pred_trend": -0.33, "pred_vol": 3, "tp_status": null}, {"date": "2026-12-29", "close": 3559.6001, "ret_pct": -1.207, "atr_ratio": 0.67, "pred_trend": 1.82, "pred_vol": 2, "tp_status": null}]}, {"symbol": "BTC-USD", "name_zh": "比特币", "short_code": "BTC", "bars_evaluated": 6, "tp_hits": 0, "tp_total": 1, "tp_hit_rate": 0.0, "dir_hits": 2, "dir_total": 6, "dir_accuracy": 33.3, "vol_corr": -0.146, "factor_winrates": {"east_wuxing_flow": 50.0, "east_solar_term": null, "east_clash_break": 80.0, "east_hexagram_xiu": 25.0, "east_qimen": 33.3, "west_outer_aspect": 33.3, "west_inner_station": null, "west_lunation_eclipse": 50.0, "west_moon_voc": null, "west_natal_transit": 50.0}, "weights_before": {"east_wuxing_flow": 1.0, "east_solar_term": 1.0, "east_clash_break": 1.0, "east_hexagram_xiu": 1.0, "east_qimen": 1.0, "west_outer_aspect": 1.0, "west_inner_station": 1.0, "west_lunation_eclipse": 1.0, "west_moon_voc": 1.0, "west_natal_transit": 1.0}, "weights_after": {"east_wuxing_flow": 1.0028, "east_solar_term": 1.0028, "east_clash_break": 1.0329, "east_hexagram_xiu": 0.9778, "east_qimen": 0.9861, "west_outer_aspect": 0.9861, "west_inner_station": 1.0028, "west_lunation_eclipse": 1.0028, "west_moon_voc": 1.0028, "west_natal_transit": 1.0028}, "weights_delta": {"east_wuxing_flow": 0.0028, "east_solar_term": 0.0028, "east_clash_break": 0.0329, "east_hexagram_xiu": -0.0222, "east_qimen": -0.0139, "west_outer_aspect": -0.0139, "west_inner_station": 0.0028, "west_lunation_eclipse": 0.0028, "west_moon_voc": 0.0028, "west_natal_transit": 0.0028}, "curve": [{"date": "2026-12-23", "close": 46998.7852, "ret_pct": -2.052, "atr_ratio": 0.821, "pred_trend": 1.7, "pred_vol": 4, "tp_status": "miss"}, {"date": "2026-12-24", "close": 49187.4961, "ret_pct": 4.657, "atr_ratio": 1.338, "pred_trend": 1.36, "pred_vol": 2, "tp_status": null}, {"date": "2026-12-25", "close": 49856.1289, "ret_pct": 1.359, "atr_ratio": 0.662, "pred_trend": 0.73, "pred_vol": 2, "tp_status": null}, {"date": "2026-12-26", "close": 49297.6445, "ret_pct": -1.12, "atr_ratio": 0.6, "pred_trend": 0.9, "pred_vol": 3, "tp_status": null}, {"date": "2026-12-27", "close": 49236.9883, "ret_pct": -0.123, "atr_ratio": 0.57, "pred_trend": 1.07, "pred_vol": 2, "tp_status": null}, {"date": "2026-12-28", "close": 48965.0312, "ret_pct": -0.552, "atr_ratio": 0.748, "pred_trend": 0.59, "pred_vol": 3, "tp_status": null}]}, {"symbol": "CL=F", "name_zh": "WTI原油", "short_code": "WTI", "bars_evaluated": 4, "tp_hits": 0, "tp_total": 0, "tp_hit_rate": null, "dir_hits": 0, "dir_total": 4, "dir_accuracy": 0.0, "vol_corr": 0.931, "factor_winrates": {"east_wuxing_flow": 0.0, "east_solar_term": null, "east_clash_break": 50.0, "east_hexagram_xiu": 0.0, "east_qimen": 50.0, "west_outer_aspect": 0.0, "west_inner_station": null, "west_lunation_eclipse": 100.0, "west_moon_voc": null, "west_natal_transit": 0.0}, "weights_before": {"east_wuxing_flow": 1.0, "east_solar_term": 1.0, "east_clash_break": 1.0, "east_hexagram_xiu": 1.0, "east_qimen": 1.0, "west_outer_aspect": 1.0, "west_inner_station": 1.0, "west_lunation_eclipse": 1.0, "west_moon_voc": 1.0, "west_natal_transit": 1.0}, "weights_after": {"east_wuxing_flow": 0.9645, "east_solar_term": 1.0152, "east_clash_break": 1.0152, "east_hexagram_xiu": 0.9645, "east_qimen": 1.0152, "west_outer_aspect": 0.9645, "west_inner_station": 1.0152, "west_lunation_eclipse": 1.066, "west_moon_voc": 1.0152, "west_natal_transit": 0.9645}, "weights_delta": {"east_wuxing_flow": -0.0355, "east_solar_term": 0.0152, "east_clash_break": 0.0152, "east_hexagram_xiu": -0.0355, "east_qimen": 0.0152, "west_outer_aspect": -0.0355, "west_inner_station": 0.0152, "west_lunation_eclipse": 0.066, "west_moon_voc": 0.0152, "west_natal_transit": -0.0355}, "curve": [{"date": "2026-12-23", "close": 81.29, "ret_pct": -3.616, "atr_ratio": 1.365, "pred_trend": 1.01, "pred_vol": 3, "tp_status": null}, {"date": "2026-12-24", "close": 80.93, "ret_pct": -0.443, "atr_ratio": 0.41, "pred_trend": 1.33, "pred_vol": 2, "tp_status": null}, {"date": "2026-12-28", "close": 79.89, "ret_pct": -1.285, "atr_ratio": 1.045, "pred_trend": 0.62, "pred_vol": 3, "tp_status": null}, {"date": "2026-12-29", "close": 78.38, "ret_pct": -1.89, "atr_ratio": 0.621, "pred_trend": 2.04, "pred_vol": 2, "tp_status": null}]}]};
+let selectedIdx = 0;
+
+const gTp = echarts.init(document.getElementById('gauge-tp'));
+const gDir = echarts.init(document.getElementById('gauge-dir'));
+const gVol = echarts.init(document.getElementById('gauge-vol'));
+const btChart = echarts.init(document.getElementById('backtest-chart'));
+const wChart = echarts.init(document.getElementById('weights-chart'));
+
+function makeGauge(chart, title, value, min, max, unit, color) {
+  chart.setOption({
+    backgroundColor: 'transparent',
+    series: [{
+      type: 'gauge',
+      min, max,
+      startAngle: 205, endAngle: -25,
+      radius: '92%',
+      progress: { show: true, width: 12, roundCap: true, itemStyle: { color } },
+      axisLine: { roundCap: true, lineStyle: { width: 12, color: [[1, '#1e293b']] } },
+      pointer: { show: false },
+      axisTick: { show: false },
+      splitLine: { show: false },
+      axisLabel: { show: false },
+      title: { offsetCenter: [0, '62%'], color: '#94a3b8', fontSize: 12, fontWeight: 600 },
+      detail: {
+        valueAnimation: true,
+        offsetCenter: [0, '8%'],
+        fontSize: 24, fontWeight: 700, color: '#f8fafc',
+        formatter: v => (min < 0 && v > 0 ? '+' : '') + Number(v).toFixed(unit === '%' ? 1 : 2) + unit
+      },
+      data: [{ value, name: title }]
+    }]
+  });
+}
+
+function renderGauges() {
+  const ov = REPORT.overall;
+  makeGauge(gTp, '变盘窗命中率', ov.tp_hit_rate || 0, 0, 100, '%', '#f59e0b');
+  makeGauge(gDir, '方向准确率', ov.dir_accuracy || 0, 0, 100, '%', '#10b981');
+  makeGauge(gVol, '波动率相关性', ov.vol_corr || 0, -1, 1, '', '#38bdf8');
+}
+
+function renderStrip() {
+  const el = document.getElementById('asset-strip');
+  el.innerHTML = REPORT.assets.map((a, idx) => {
+    const tp = a.tp_hit_rate !== null ? a.tp_hit_rate.toFixed(0) + '%' : '—';
+    const dr = a.dir_accuracy !== null ? a.dir_accuracy.toFixed(0) + '%' : '—';
+    return `<div class="kpi-tile ${idx === selectedIdx ? 'selected' : ''}" onclick="selectAsset(${idx})">
+      <div class="kpi-head">
+        <span class="asset-name">${a.name_zh}</span>
+        <span class="code-tag mono">${a.short_code}</span>
+      </div>
+      <div class="kpi-metrics mono">
+        <span>变盘 <strong>${tp}</strong></span>
+        <span>方向 <strong>${dr}</strong></span>
+        <span>r <strong>${a.vol_corr >= 0 ? '+' : ''}${a.vol_corr.toFixed(2)}</strong></span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderBacktest() {
+  const a = REPORT.assets[selectedIdx];
+  const dates = a.curve.map(c => c.date.slice(5));
+  const closes = a.curve.map(c => c.close);
+  const preds = a.curve.map(c => c.pred_trend);
+  const hits = [];
+  const misses = [];
+  a.curve.forEach((c, idx) => {
+    if (c.tp_status === 'hit') hits.push([idx, c.close]);
+    if (c.tp_status === 'miss') misses.push([idx, c.close]);
+  });
+
+  btChart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: '#0b1220', borderColor: '#334155',
+      textStyle: { color: '#e2e8f0', fontSize: 12 }
+    },
+    legend: { top: 0, right: 8, textStyle: { color: '#94a3b8', fontSize: 11 }, data: ['实盘收盘', '预测趋势', '命中拐点', '失效拐点'] },
+    grid: [
+      { left: 56, right: 20, top: 28, height: '58%' },
+      { left: 56, right: 20, top: '74%', height: '18%' }
+    ],
+    xAxis: [
+      { type: 'category', data: dates, gridIndex: 0, axisLine: { lineStyle: { color: '#26344d' } }, axisLabel: { color: '#94a3b8', fontSize: 10 } },
+      { type: 'category', data: dates, gridIndex: 1, axisLine: { lineStyle: { color: '#26344d' } }, axisLabel: { show: false } }
+    ],
+    yAxis: [
+      { scale: true, gridIndex: 0, splitLine: { lineStyle: { color: 'rgba(38,52,77,0.45)' } }, axisLabel: { color: '#94a3b8', fontSize: 10 } },
+      { min: -5, max: 5, gridIndex: 1, splitNumber: 2, splitLine: { lineStyle: { color: 'rgba(38,52,77,0.35)' } }, axisLabel: { color: '#94a3b8', fontSize: 10 } }
+    ],
+    series: [
+      {
+        name: '实盘收盘', type: 'line', xAxisIndex: 0, yAxisIndex: 0, data: closes,
+        smooth: 0.15, lineStyle: { color: '#38bdf8', width: 2 }, showSymbol: false
+      },
+      {
+        name: '命中拐点', type: 'scatter', xAxisIndex: 0, yAxisIndex: 0, data: hits,
+        symbolSize: 22, itemStyle: { color: '#10b981' },
+        label: { show: true, formatter: '✓', color: '#fff', fontSize: 13, fontWeight: 700 }
+      },
+      {
+        name: '失效拐点', type: 'scatter', xAxisIndex: 0, yAxisIndex: 0, data: misses,
+        symbolSize: 22, itemStyle: { color: '#f43f5e' },
+        label: { show: true, formatter: '✗', color: '#fff', fontSize: 13, fontWeight: 700 }
+      },
+      {
+        name: '预测趋势', type: 'bar', xAxisIndex: 1, yAxisIndex: 1,
+        data: preds.map(v => v === null ? null : {
+          value: v, itemStyle: { color: v >= 0 ? '#10b981' : '#f43f5e' }
+        })
+      }
+    ]
+  }, true);
+}
+
+function renderWeights() {
+  const a = REPORT.assets[selectedIdx];
+  const keys = Object.keys(REPORT.factor_labels);
+  const labels = keys.map(k => REPORT.factor_labels[k]);
+  const before = keys.map(k => a.weights_before[k]);
+  const after = keys.map(k => a.weights_after[k]);
+  const deltas = keys.map(k => a.weights_delta[k]);
+
+  wChart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: {
+      trigger: 'axis', axisPointer: { type: 'shadow' },
+      backgroundColor: '#0b1220', borderColor: '#334155',
+      textStyle: { color: '#e2e8f0', fontSize: 12 },
+      formatter: function(params) {
+        const i = params[0].dataIndex;
+        const d = deltas[i];
+        const dc = d >= 0 ? '#34d399' : '#fb7185';
+        return `<div><b>${labels[i]}</b></div>`
+          + `<div class="mono">复盘前: ${before[i].toFixed(3)} → 复盘后: <b>${after[i].toFixed(3)}</b></div>`
+          + `<div class="mono" style="color:${dc}">Δ ${d >= 0 ? '+' : ''}${d.toFixed(4)}</div>`;
+      }
+    },
+    legend: { top: 0, right: 8, textStyle: { color: '#94a3b8', fontSize: 11 }, data: ['复盘前', '复盘后'] },
+    grid: { left: 108, right: 48, top: 26, bottom: 20 },
+    xAxis: {
+      type: 'value', min: 0, max: 2.5,
+      splitLine: { lineStyle: { color: 'rgba(38,52,77,0.45)' } },
+      axisLabel: { color: '#94a3b8', fontSize: 10 }
+    },
+    yAxis: {
+      type: 'category', data: labels, inverse: true,
+      axisLine: { lineStyle: { color: '#26344d' } },
+      axisLabel: { color: '#cbd5e1', fontSize: 11 }
+    },
+    series: [
+      { name: '复盘前', type: 'bar', data: before, barGap: '10%', barWidth: 8, itemStyle: { color: '#475569', borderRadius: [0,3,3,0] } },
+      {
+        name: '复盘后', type: 'bar', data: after.map((v, i) => ({
+          value: v,
+          itemStyle: { color: deltas[i] >= 0 ? '#10b981' : '#f43f5e', borderRadius: [0,3,3,0] }
+        })),
+        barWidth: 8,
+        label: {
+          show: true, position: 'right', fontSize: 10,
+          formatter: p => {
+            const d = deltas[p.dataIndex];
+            if (Math.abs(d) < 0.0005) return '0';
+            return (d > 0 ? '+' : '') + d.toFixed(3);
+          },
+          color: '#cbd5e1'
+        }
+      }
+    ]
+  }, true);
+}
+
+function selectAsset(idx) {
+  selectedIdx = idx;
+  renderStrip();
+  renderBacktest();
+  renderWeights();
+}
+
+renderGauges();
+renderStrip();
+renderBacktest();
+renderWeights();
+window.addEventListener('resize', () => {
+  gTp.resize(); gDir.resize(); gVol.resize(); btChart.resize(); wChart.resize();
+});
+</script>
+</body>
+</html>

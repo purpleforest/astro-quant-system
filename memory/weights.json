@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "updated_utc": "2026-12-30T03:38:11.651657+00:00",
+  "learning_rate": 0.05,
+  "bounds": [
+    0.1,
+    2.5
+  ],
+  "review_count": 1,
+  "assets": {
+    "^GSPC": {
+      "east_wuxing_flow": 1.005,
+      "east_solar_term": 1.005,
+      "east_clash_break": 1.005,
+      "east_hexagram_xiu": 1.005,
+      "east_qimen": 1.005,
+      "west_outer_aspect": 1.005,
+      "west_inner_station": 1.005,
+      "west_lunation_eclipse": 0.9548,
+      "west_moon_voc": 1.005,
+      "west_natal_transit": 1.005
+    },
+    "^NDX": {
+      "east_wuxing_flow": 1.005,
+      "east_solar_term": 1.005,
+      "east_clash_break": 1.005,
+      "east_hexagram_xiu": 1.005,
+      "east_qimen": 1.005,
+      "west_outer_aspect": 1.005,
+      "west_inner_station": 1.005,
+      "west_lunation_eclipse": 0.9548,
+      "west_moon_voc": 1.005,
+      "west_natal_transit": 1.005
+    },
+    "GC=F": {
+      "east_wuxing_flow": 1.005,
+      "east_solar_term": 1.005,
+      "east_clash_break": 1.005,
+      "east_hexagram_xiu": 1.005,
+      "east_qimen": 1.005,
+      "west_outer_aspect": 1.005,
+      "west_inner_station": 1.005,
+      "west_lunation_eclipse": 0.9548,
+      "west_moon_voc": 1.005,
+      "west_natal_transit": 1.005
+    },
+    "BTC-USD": {
+      "east_wuxing_flow": 1.0028,
+      "east_solar_term": 1.0028,
+      "east_clash_break": 1.0329,
+      "east_hexagram_xiu": 0.9778,
+      "east_qimen": 0.9861,
+      "west_outer_aspect": 0.9861,
+      "west_inner_station": 1.0028,
+      "west_lunation_eclipse": 1.0028,
+      "west_moon_voc": 1.0028,
+      "west_natal_transit": 1.0028
+    },
+    "CL=F": {
+      "east_wuxing_flow": 0.9645,
+      "east_solar_term": 1.0152,
+      "east_clash_break": 1.0152,
+      "east_hexagram_xiu": 0.9645,
+      "east_qimen": 1.0152,
+      "west_outer_aspect": 0.9645,
+      "west_inner_station": 1.0152,
+      "west_lunation_eclipse": 1.066,
+      "west_moon_voc": 1.0152,
+      "west_natal_transit": 0.9645
+    }
+  }
+}

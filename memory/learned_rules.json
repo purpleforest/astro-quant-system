@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "updated_utc": "2026-12-30T03:38:11.651959+00:00",
+  "rules": [
+    {
+      "id": "seed_btc_merc_high52w",
+      "asset": "BTC-USD",
+      "condition_key": "inner_station_high_52w",
+      "condition": "内行星逆行停滞且52周高位",
+      "trend_delta": -0.6,
+      "vol_delta": 1,
+      "adjustment": "波动+1, 方向反身下调",
+      "confidence": 0.6,
+      "source": "baseline_prior"
+    },
+    {
+      "id": "seed_ndx_voc_filter",
+      "asset": "^NDX",
+      "condition_key": "long_voc_session",
+      "condition": "盘中月亮空亡超过3小时",
+      "trend_delta": 0.0,
+      "trend_scale": 0.7,
+      "vol_delta": 0,
+      "adjustment": "趋势衰减30%, 防假突破",
+      "confidence": 0.65,
+      "source": "baseline_prior"
+    },
+    {
+      "id": "auto_BTC-USD_month_break_low_52w",
+      "asset": "BTC-USD",
+      "condition_key": "month_break_low_52w",
+      "condition": "月破日且处于52周低位",
+      "trend_delta": 0.45,
+      "vol_delta": 1,
+      "adjustment": "低位出清, 方向反向修正",
+      "confidence": 0.62,
+      "source": "weekly_2026-12-29"
+    }
+  ]
+}
