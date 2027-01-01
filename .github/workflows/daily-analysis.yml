@@ -2,9 +2,9 @@ name: Daily Astro-Quant Analysis & Pages Deploy
 
 on:
   schedule:
-    # 22:07 America/Vancouver = 05:07 UTC (UTC-7) / 06:07 UTC (UTC-8)
-    # Off-peak minute (:07) avoids GitHub's :00 global cron queue congestion.
-    - cron: "7 5,6 * * *"
+    # America/Vancouver is permanently UTC-7 year-round:
+    # 22:13 Vancouver = 05:13 UTC (single slot, off-peak minute, NO hour gate so GitHub delays never skip runs).
+    - cron: "13 5 * * *"
   workflow_dispatch:
     inputs:
       period:
@@ -52,40 +52,10 @@ jobs:
           python-version: "3.13"
           cache: "pip"
 
-      - name: Check America/Vancouver 22:00 Gate & Dedup
-        id: gate
-        run: |
-          if [ "${{ github.event_name }}" != "schedule" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          pip install -q tzdata
-          python - <<'PY'
-          import os
-          from datetime import datetime, timedelta
-          from pathlib import Path
-          from zoneinfo import ZoneInfo
-
-          now = datetime.now(ZoneInfo("America/Vancouver"))
-          target = (now + timedelta(days=1)).date().isoformat()
-          marker = Path("memory/last_scheduled_daily.txt")
-          last_done = marker.read_text(encoding="utf-8").strip() if marker.exists() else ""
-
-          print(f"America/Vancouver now: {now.isoformat()} (hour={now.hour}), target={target}, last_done={last_done}")
-          # Allow hour 22 or 23 so GitHub Actions cron queue delays up to 110 min never drop a run;
-          # marker file ensures the second UTC slot (06:07) skips cleanly once already sent.
-          should_run = (now.hour in (22, 23)) and (last_done != target)
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"run={'true' if should_run else 'false'}\n")
-              f.write(f"target_date={target}\n")
-          PY
-
       - name: Install dependencies
-        if: steps.gate.outputs.run == 'true'
         run: pip install -r requirements.txt
 
       - name: Run Forecast & Email Push
-        if: steps.gate.outputs.run == 'true'
         env:
           ASTRO_TZ: America/Vancouver
           SMTP_HOST: ${{ secrets.SMTP_HOST || 'smtp.gmail.com' }}
@@ -104,21 +74,17 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.send_email }}" = "false" ]; then
             NOTIFY_ARG=""
           fi
+
+          # run.py automatically targets tomorrow when local hour >= 18:00, or today if GitHub delayed past midnight.
           python run.py forecast --period "$PERIOD" $DATE_ARG $NOTIFY_ARG
 
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            mkdir -p memory
-            echo "${{ steps.gate.outputs.target_date }}" > memory/last_scheduled_daily.txt
-          fi
-
-          # On Sunday 22:00 PT, also generate rolling weekly outlook dashboard
-          DOW=$(python -c 'from datetime import datetime; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo("America/Vancouver")).isoweekday())')
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$DOW" = "7" ]; then
+          # On Sunday evening (or Monday morning if delayed past midnight), also refresh weekly dashboard
+          SHOULD_WEEKLY=$(python -c 'from datetime import datetime; from zoneinfo import ZoneInfo; n=datetime.now(ZoneInfo("America/Vancouver")); print("yes" if (n.isoweekday()==7 and n.hour>=18) or (n.isoweekday()==1 and n.hour<12) else "no")')
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$SHOULD_WEEKLY" = "yes" ]; then
             python run.py forecast --period weekly
           fi
 
       - name: Commit snapshots, memory, and dashboards
-        if: steps.gate.outputs.run == 'true'
         run: |
           git config user.name "astro-quant-bot"
           git config user.email "astro-quant-bot@users.noreply.github.com"
@@ -129,16 +95,13 @@ jobs:
           fi
 
       - name: Configure GitHub Pages
-        if: steps.gate.outputs.run == 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload outputs artifact to Pages
-        if: steps.gate.outputs.run == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: "outputs"
 
       - name: Deploy to GitHub Pages
         id: deployment
-        if: steps.gate.outputs.run == 'true'
         uses: actions/deploy-pages@v4

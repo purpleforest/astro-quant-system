@@ -2,9 +2,9 @@ name: Periodic Astro-Quant Review & Self-Learning
 
 on:
   schedule:
-    # Mon-Fri 17:07 America/Vancouver = Tue-Sat 00:07 UTC (UTC-7) / 01:07 UTC (UTC-8)
-    # Off-peak minute (:07) avoids GitHub's :00 global cron queue congestion.
-    - cron: "7 0,1 * * 2-6"
+    # America/Vancouver is permanently UTC-7 year-round:
+    # Mon-Fri 17:13 Vancouver = Tue-Sat 00:13 UTC (single slot, NO hour gate so GitHub delays never skip runs).
+    - cron: "13 0 * * 2-6"
   workflow_dispatch:
     inputs:
       review_type:
@@ -52,34 +52,11 @@ jobs:
           python-version: "3.13"
           cache: "pip"
 
-      - name: Check America/Vancouver 17:00 Gate
-        id: gate
-        run: |
-          if [ "${{ github.event_name }}" != "schedule" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          pip install -q tzdata
-          python - <<'PY'
-          import os
-          from datetime import datetime
-          from zoneinfo import ZoneInfo
-
-          now = datetime.now(ZoneInfo("America/Vancouver"))
-          print(f"America/Vancouver now: {now.isoformat()} (hour={now.hour})")
-          # Allow hour 17 or 18 to absorb GitHub Actions cron delays; run.py deduplicates by output file.
-          should_run = now.hour in (17, 18)
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"run={'true' if should_run else 'false'}\n")
-          PY
-
       - name: Install dependencies
-        if: steps.gate.outputs.run == 'true'
         run: pip install -r requirements.txt
 
       - name: Run Periodic Review & Self-Learning
         id: rev
-        if: steps.gate.outputs.run == 'true'
         env:
           ASTRO_TZ: America/Vancouver
           SMTP_HOST: ${{ secrets.SMTP_HOST || 'smtp.gmail.com' }}
@@ -90,15 +67,18 @@ jobs:
           PAGES_BASE_URL: ${{ secrets.PAGES_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
         run: |
           RTYPE="${{ inputs.review_type || 'auto' }}"
-          DATE_ARG=""
           if [ -n "${{ inputs.as_of_date }}" ]; then
-            DATE_ARG="--date ${{ inputs.as_of_date }}"
+            TARGET_DATE="${{ inputs.as_of_date }}"
+          else
+            # If GitHub delayed a 17:13 Vancouver review past midnight (<13:00 local), evaluate yesterday's closed session.
+            TARGET_DATE=$(python -c 'from datetime import datetime, timedelta; from zoneinfo import ZoneInfo; n=datetime.now(ZoneInfo("America/Vancouver")); print((n.date() - timedelta(days=1) if n.hour < 13 else n.date()).isoformat())')
           fi
           FORCE_ARG=""
           if [ "${{ inputs.force }}" = "true" ]; then
             FORCE_ARG="--force"
           fi
-          OUT=$(python run.py review --type "$RTYPE" $DATE_ARG $FORCE_ARG --notify)
+          echo "Running review type=$RTYPE as_of=$TARGET_DATE"
+          OUT=$(python run.py review --type "$RTYPE" --date "$TARGET_DATE" $FORCE_ARG --notify)
           echo "$OUT"
           if echo "$OUT" | grep -q '"status": "ok"'; then
             echo "updated=true" >> "$GITHUB_OUTPUT"
@@ -107,7 +87,7 @@ jobs:
           fi
 
       - name: Commit evolved weights, rules, and review dashboards
-        if: steps.gate.outputs.run == 'true' && steps.rev.outputs.updated == 'true'
+        if: steps.rev.outputs.updated == 'true'
         run: |
           git config user.name "astro-quant-bot"
           git config user.email "astro-quant-bot@users.noreply.github.com"
@@ -118,16 +98,16 @@ jobs:
           fi
 
       - name: Configure GitHub Pages
-        if: steps.gate.outputs.run == 'true' && steps.rev.outputs.updated == 'true'
+        if: steps.rev.outputs.updated == 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload outputs artifact to Pages
-        if: steps.gate.outputs.run == 'true' && steps.rev.outputs.updated == 'true'
+        if: steps.rev.outputs.updated == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: "outputs"
 
       - name: Deploy to GitHub Pages
         id: deployment
-        if: steps.gate.outputs.run == 'true' && steps.rev.outputs.updated == 'true'
+        if: steps.rev.outputs.updated == 'true'
         uses: actions/deploy-pages@v4
