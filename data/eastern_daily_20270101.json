@@ -1,0 +1,1250 @@
+{
+  "source": "lunar-python",
+  "lichun_bazi": {
+    "year": 2027,
+    "lichun_cst": "2027-02-04 09:47",
+    "pillars": [
+      "丁未",
+      "壬寅",
+      "甲寅",
+      "己巳"
+    ],
+    "bazi_str": "丁未 壬寅 甲寅 己巳",
+    "wuxing_counts": {
+      "木": 3,
+      "火": 2,
+      "土": 2,
+      "金": 0,
+      "水": 1
+    },
+    "dominant_element": "木"
+  },
+  "solar_terms": [
+    {
+      "name": "冬至",
+      "utc": "2026-12-21T20:50:14+00:00",
+      "cst": "2026-12-22 04:50",
+      "date_cst": "2026-12-22",
+      "is_major": true
+    },
+    {
+      "name": "小寒",
+      "utc": "2027-01-05T14:09:58+00:00",
+      "cst": "2027-01-05 22:09",
+      "date_cst": "2027-01-05",
+      "is_major": false
+    },
+    {
+      "name": "大寒",
+      "utc": "2027-01-20T07:29:50+00:00",
+      "cst": "2027-01-20 15:29",
+      "date_cst": "2027-01-20",
+      "is_major": false
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-01-01",
+      "eval_utc": "2027-01-01T14:30:00+00:00",
+      "eval_local": "2027-01-01 07:30 MST",
+      "period_yun": {
+        "yun": 9,
+        "name": "九紫离火运",
+        "element": "火",
+        "span": "2024-2043"
+      },
+      "ganzhi": {
+        "year": "丙午",
+        "month": "庚子",
+        "day": "庚辰",
+        "hour": "丁亥",
+        "year_elements": [
+          "火",
+          "火"
+        ],
+        "month_elements": [
+          "金",
+          "水"
+        ],
+        "day_elements": [
+          "金",
+          "土"
+        ]
+      },
+      "solar_term": {
+        "active": "冬至",
+        "nearest": {
+          "name": "小寒",
+          "utc": "2027-01-05T14:09:58+00:00",
+          "cst": "2027-01-05 22:09",
+          "date_cst": "2027-01-05",
+          "is_major": false,
+          "delta_days": -3.99,
+          "abs_days": 3.99
+        },
+        "in_turning_window": false,
+        "is_exact_day": false
+      },
+      "jianchu": {
+        "name": "定",
+        "bias": 0.35,
+        "vol": -0.1,
+        "tag": "定日稳固"
+      },
+      "xiu": {
+        "name": "鬼",
+        "luck": "凶",
+        "element": "金",
+        "bias": -0.45
+      },
+      "hexagram": {
+        "name": "地雷复",
+        "symbol": "䷗",
+        "yang": 1,
+        "bias": 0.55,
+        "tag": "一阳初生"
+      },
+      "qimen": {
+        "term": "冬至",
+        "dun": "阳遁",
+        "yuan": "上元",
+        "ju": 1,
+        "label": "阳遁1局",
+        "xunshou": "甲申庚",
+        "void_branches": [
+          "午",
+          "未"
+        ],
+        "zhifu": "天冲",
+        "zhishi": "伤门",
+        "gate_score": -0.55
+      },
+      "relations": {
+        "is_year_break": false,
+        "is_month_break": false,
+        "is_month_combine": false,
+        "is_year_combine": false,
+        "is_three_harmony": true,
+        "flags": [
+          "三合"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-02",
+      "eval_utc": "2027-01-02T14:30:00+00:00",
+      "eval_local": "2027-01-02 07:30 MST",
+      "period_yun": {
+        "yun": 9,
+        "name": "九紫离火运",
+        "element": "火",
+        "span": "2024-2043"
+      },
+      "ganzhi": {
+        "year": "丙午",
+        "month": "庚子",
+        "day": "辛巳",
+        "hour": "己亥",
+        "year_elements": [
+          "火",
+          "火"
+        ],
+        "month_elements": [
+          "金",
+          "水"
+        ],
+        "day_elements": [
+          "金",
+          "火"
+        ]
+      },
+      "solar_term": {
+        "active": "冬至",
+        "nearest": {
+          "name": "小寒",
+          "utc": "2027-01-05T14:09:58+00:00",
+          "cst": "2027-01-05 22:09",
+          "date_cst": "2027-01-05",
+          "is_major": false,
+          "delta_days": -2.99,
+          "abs_days": 2.99
+        },
+        "in_turning_window": false,
+        "is_exact_day": false
+      },
+      "jianchu": {
+        "name": "执",
+        "bias": 0.1,
+        "vol": 0.1,
+        "tag": "执日僵持"
+      },
+      "xiu": {
+        "name": "柳",
+        "luck": "凶",
+        "element": "土",
+        "bias": -0.45
+      },
+      "hexagram": {
+        "name": "地雷复",
+        "symbol": "䷗",
+        "yang": 1,
+        "bias": 0.55,
+        "tag": "一阳初生"
+      },
+      "qimen": {
+        "term": "冬至",
+        "dun": "阳遁",
+        "yuan": "上元",
+        "ju": 1,
+        "label": "阳遁1局",
+        "xunshou": "甲午辛",
+        "void_branches": [
+          "辰",
+          "巳"
+        ],
+        "zhifu": "天辅",
+        "zhishi": "杜门",
+        "gate_score": -0.25
+      },
+      "relations": {
+        "is_year_break": false,
+        "is_month_break": false,
+        "is_month_combine": false,
+        "is_year_combine": false,
+        "is_three_harmony": false,
+        "flags": []
+      }
+    },
+    {
+      "date": "2027-01-03",
+      "eval_utc": "2027-01-03T14:30:00+00:00",
+      "eval_local": "2027-01-03 07:30 MST",
+      "period_yun": {
+        "yun": 9,
+        "name": "九紫离火运",
+        "element": "火",
+        "span": "2024-2043"
+      },
+      "ganzhi": {
+        "year": "丙午",
+        "month": "庚子",
+        "day": "壬午",
+        "hour": "辛亥",
+        "year_elements": [
+          "火",
+          "火"
+        ],
+        "month_elements": [
+          "金",
+          "水"
+        ],
+        "day_elements": [
+          "水",
+          "火"
+        ]
+      },
+      "solar_term": {
+        "active": "冬至",
+        "nearest": {
+          "name": "小寒",
+          "utc": "2027-01-05T14:09:58+00:00",
+          "cst": "2027-01-05 22:09",
+          "date_cst": "2027-01-05",
+          "is_major": false,
+          "delta_days": -1.99,
+          "abs_days": 1.99
+        },
+        "in_turning_window": true,
+        "is_exact_day": false
+      },
+      "jianchu": {
+        "name": "破",
+        "bias": -1.1,
+        "vol": 1.1,
+        "tag": "破日剧震"
+      },
+      "xiu": {
+        "name": "星",
+        "luck": "凶",
+        "element": "日",
+        "bias": -0.45
+      },
+      "hexagram": {
+        "name": "地雷复",
+        "symbol": "䷗",
+        "yang": 1,
+        "bias": 0.55,
+        "tag": "一阳初生"
+      },
+      "qimen": {
+        "term": "冬至",
+        "dun": "阳遁",
+        "yuan": "上元",
+        "ju": 1,
+        "label": "阳遁1局",
+        "xunshou": "甲辰壬",
+        "void_branches": [
+          "寅",
+          "卯"
+        ],
+        "zhifu": "天禽",
+        "zhishi": "死门",
+        "gate_score": -0.95
+      },
+      "relations": {
+        "is_year_break": false,
+        "is_month_break": true,
+        "is_month_combine": false,
+        "is_year_combine": false,
+        "is_three_harmony": false,
+        "flags": [
+          "月破"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-04",
+      "eval_utc": "2027-01-04T14:30:00+00:00",
+      "eval_local": "2027-01-04 07:30 MST",
+      "period_yun": {
+        "yun": 9,
+        "name": "九紫离火运",
+        "element": "火",
+        "span": "2024-2043"
+      },
+      "ganzhi": {
+        "year": "丙午",
+        "month": "庚子",
+        "day": "癸未",
+        "hour": "癸亥",
+        "year_elements": [
+          "火",
+          "火"
+        ],
+        "month_elements": [
+          "金",
+          "水"
+        ],
+        "day_elements": [
+          "水",
+          "土"
+        ]
+      },
+      "solar_term": {
+        "active": "冬至",
+        "nearest": {
+          "name": "小寒",
+          "utc": "2027-01-05T14:09:58+00:00",
+          "cst": "2027-01-05 22:09",
+          "date_cst": "2027-01-05",
+          "is_major": false,
+          "delta_days": -0.99,
+          "abs_days": 0.99
+        },
+        "in_turning_window": true,
+        "is_exact_day": false
+      },
+      "jianchu": {
+        "name": "危",
+        "bias": -0.65,
+        "vol": 0.85,
+        "tag": "危日高波"
+      },
+      "xiu": {
+        "name": "张",
+        "luck": "吉",
+        "element": "月",
+        "bias": 0.4
+      },
+      "hexagram": {
+        "name": "地雷复",
+        "symbol": "䷗",
+        "yang": 1,
+        "bias": 0.55,
+        "tag": "一阳初生"
+      },
+      "qimen": {
+        "term": "冬至",
+        "dun": "阳遁",
+        "yuan": "上元",
+        "ju": 1,
+        "label": "阳遁1局",
+        "xunshou": "甲寅癸",
+        "void_branches": [
+          "子",
+          "丑"
+        ],
+        "zhifu": "天心",
+        "zhishi": "开门",
+        "gate_score": 0.9
+      },
+      "relations": {
+        "is_year_break": false,
+        "is_month_break": false,
+        "is_month_combine": false,
+        "is_year_combine": true,
+        "is_three_harmony": false,
+        "flags": [
+          "岁合"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-05",
+      "eval_utc": "2027-01-05T14:30:00+00:00",
+      "eval_local": "2027-01-05 07:30 MST",
+      "period_yun": {
+        "yun": 9,
+        "name": "九紫离火运",
+        "element": "火",
+        "span": "2024-2043"
+      },
+      "ganzhi": {
+        "year": "丙午",
+        "month": "辛丑",
+        "day": "甲申",
+        "hour": "乙亥",
+        "year_elements": [
+          "火",
+          "火"
+        ],
+        "month_elements": [
+          "金",
+          "土"
+        ],
+        "day_elements": [
+          "木",
+          "金"
+        ]
+      },
+      "solar_term": {
+        "active": "小寒",
+        "nearest": {
+          "name": "小寒",
+          "utc": "2027-01-05T14:09:58+00:00",
+          "cst": "2027-01-05 22:09",
+          "date_cst": "2027-01-05",
+          "is_major": false,
+          "delta_days": 0.01,
+          "abs_days": 0.01
+        },
+        "in_turning_window": true,
+        "is_exact_day": true
+      },
+      "jianchu": {
+        "name": "危",
+        "bias": -0.65,
+        "vol": 0.85,
+        "tag": "危日高波"
+      },
+      "xiu": {
+        "name": "翼",
+        "luck": "凶",
+        "element": "火",
+        "bias": -0.45
+      },
+      "hexagram": {
+        "name": "地泽临",
+        "symbol": "䷒",
+        "yang": 2,
+        "bias": 0.9,
+        "tag": "二阳浸长"
+      },
+      "qimen": {
+        "term": "小寒",
+        "dun": "阳遁",
+        "yuan": "中元",
+        "ju": 8,
+        "label": "阳遁8局",
+        "xunshou": "甲戌己",
+        "void_branches": [
+          "申",
+          "酉"
+        ],
+        "zhifu": "天英",
+        "zhishi": "景门",
+        "gate_score": 0.25
+      },
+      "relations": {
+        "is_year_break": false,
+        "is_month_break": false,
+        "is_month_combine": false,
+        "is_year_combine": false,
+        "is_three_harmony": false,
+        "flags": []
+      }
+    },
+    {
+      "date": "2027-01-06",
+      "eval_utc": "2027-01-06T14:30:00+00:00",
+      "eval_local": "2027-01-06 07:30 MST",
+      "period_yun": {
+        "yun": 9,
+        "name": "九紫离火运",
+        "element": "火",
+        "span": "2024-2043"
+      },
+      "ganzhi": {
+        "year": "丙午",
+        "month": "辛丑",
+        "day": "乙酉",
+        "hour": "丁亥",
+        "year_elements": [
+          "火",
+          "火"
+        ],
+        "month_elements": [
+          "金",
+          "土"
+        ],
+        "day_elements": [
+          "木",
+          "金"
+        ]
+      },
+      "solar_term": {
+        "active": "小寒",
+        "nearest": {
+          "name": "小寒",
+          "utc": "2027-01-05T14:09:58+00:00",
+          "cst": "2027-01-05 22:09",
+          "date_cst": "2027-01-05",
+          "is_major": false,
+          "delta_days": 1.01,
+          "abs_days": 1.01
+        },
+        "in_turning_window": true,
+        "is_exact_day": false
+      },
+      "jianchu": {
+        "name": "成",
+        "bias": 0.85,
+        "vol": 0.15,
+        "tag": "成日顺成"
+      },
+      "xiu": {
+        "name": "轸",
+        "luck": "吉",
+        "element": "水",
+        "bias": 0.4
+      },
+      "hexagram": {
+        "name": "地泽临",
+        "symbol": "䷒",
+        "yang": 2,
+        "bias": 0.9,
+        "tag": "二阳浸长"
+      },
+      "qimen": {
+        "term": "小寒",
+        "dun": "阳遁",
+        "yuan": "中元",
+        "ju": 8,
+        "label": "阳遁8局",
+        "xunshou": "甲申庚",
+        "void_branches": [
+          "午",
+          "未"
+        ],
+        "zhifu": "天蓬",
+        "zhishi": "休门",
+        "gate_score": 0.55
+      },
+      "relations": {
+        "is_year_break": false,
+        "is_month_break": false,
+        "is_month_combine": false,
+        "is_year_combine": false,
+        "is_three_harmony": true,
+        "flags": [
+          "三合"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-07",
+      "eval_utc": "2027-01-07T14:30:00+00:00",
+      "eval_local": "2027-01-07 07:30 MST",
+      "period_yun": {
+        "yun": 9,
+        "name": "九紫离火运",
+        "element": "火",
+        "span": "2024-2043"
+      },
+      "ganzhi": {
+        "year": "丙午",
+        "month": "辛丑",
+        "day": "丙戌",
+        "hour": "己亥",
+        "year_elements": [
+          "火",
+          "火"
+        ],
+        "month_elements": [
+          "金",
+          "土"
+        ],
+        "day_elements": [
+          "火",
+          "土"
+        ]
+      },
+      "solar_term": {
+        "active": "小寒",
+        "nearest": {
+          "name": "小寒",
+          "utc": "2027-01-05T14:09:58+00:00",
+          "cst": "2027-01-05 22:09",
+          "date_cst": "2027-01-05",
+          "is_major": false,
+          "delta_days": 2.01,
+          "abs_days": 2.01
+        },
+        "in_turning_window": false,
+        "is_exact_day": false
+      },
+      "jianchu": {
+        "name": "收",
+        "bias": -0.15,
+        "vol": 0.2,
+        "tag": "收日获利"
+      },
+      "xiu": {
+        "name": "角",
+        "luck": "吉",
+        "element": "木",
+        "bias": 0.4
+      },
+      "hexagram": {
+        "name": "地泽临",
+        "symbol": "䷒",
+        "yang": 2,
+        "bias": 0.9,
+        "tag": "二阳浸长"
+      },
+      "qimen": {
+        "term": "小寒",
+        "dun": "阳遁",
+        "yuan": "中元",
+        "ju": 8,
+        "label": "阳遁8局",
+        "xunshou": "甲午辛",
+        "void_branches": [
+          "辰",
+          "巳"
+        ],
+        "zhifu": "天芮",
+        "zhishi": "死门",
+        "gate_score": -0.95
+      },
+      "relations": {
+        "is_year_break": false,
+        "is_month_break": false,
+        "is_month_combine": false,
+        "is_year_combine": false,
+        "is_three_harmony": false,
+        "flags": []
+      }
+    },
+    {
+      "date": "2027-01-08",
+      "eval_utc": "2027-01-08T14:30:00+00:00",
+      "eval_local": "2027-01-08 07:30 MST",
+      "period_yun": {
+        "yun": 9,
+        "name": "九紫离火运",
+        "element": "火",
+        "span": "2024-2043"
+      },
+      "ganzhi": {
+        "year": "丙午",
+        "month": "辛丑",
+        "day": "丁亥",
+        "hour": "辛亥",
+        "year_elements": [
+          "火",
+          "火"
+        ],
+        "month_elements": [
+          "金",
+          "土"
+        ],
+        "day_elements": [
+          "火",
+          "水"
+        ]
+      },
+      "solar_term": {
+        "active": "小寒",
+        "nearest": {
+          "name": "小寒",
+          "utc": "2027-01-05T14:09:58+00:00",
+          "cst": "2027-01-05 22:09",
+          "date_cst": "2027-01-05",
+          "is_major": false,
+          "delta_days": 3.01,
+          "abs_days": 3.01
+        },
+        "in_turning_window": false,
+        "is_exact_day": false
+      },
+      "jianchu": {
+        "name": "开",
+        "bias": 0.75,
+        "vol": 0.35,
+        "tag": "开日突破"
+      },
+      "xiu": {
+        "name": "亢",
+        "luck": "凶",
+        "element": "金",
+        "bias": -0.45
+      },
+      "hexagram": {
+        "name": "地泽临",
+        "symbol": "䷒",
+        "yang": 2,
+        "bias": 0.9,
+        "tag": "二阳浸长"
+      },
+      "qimen": {
+        "term": "小寒",
+        "dun": "阳遁",
+        "yuan": "中元",
+        "ju": 8,
+        "label": "阳遁8局",
+        "xunshou": "甲辰壬",
+        "void_branches": [
+          "寅",
+          "卯"
+        ],
+        "zhifu": "天冲",
+        "zhishi": "伤门",
+        "gate_score": -0.55
+      },
+      "relations": {
+        "is_year_break": false,
+        "is_month_break": false,
+        "is_month_combine": false,
+        "is_year_combine": false,
+        "is_three_harmony": false,
+        "flags": []
+      }
+    },
+    {
+      "date": "2027-01-09",
+      "eval_utc": "2027-01-09T14:30:00+00:00",
+      "eval_local": "2027-01-09 07:30 MST",
+      "period_yun": {
+        "yun": 9,
+        "name": "九紫离火运",
+        "element": "火",
+        "span": "2024-2043"
+      },
+      "ganzhi": {
+        "year": "丙午",
+        "month": "辛丑",
+        "day": "戊子",
+        "hour": "癸亥",
+        "year_elements": [
+          "火",
+          "火"
+        ],
+        "month_elements": [
+          "金",
+          "土"
+        ],
+        "day_elements": [
+          "土",
+          "水"
+        ]
+      },
+      "solar_term": {
+        "active": "小寒",
+        "nearest": {
+          "name": "小寒",
+          "utc": "2027-01-05T14:09:58+00:00",
+          "cst": "2027-01-05 22:09",
+          "date_cst": "2027-01-05",
+          "is_major": false,
+          "delta_days": 4.01,
+          "abs_days": 4.01
+        },
+        "in_turning_window": false,
+        "is_exact_day": false
+      },
+      "jianchu": {
+        "name": "闭",
+        "bias": -0.55,
+        "vol": 0.3,
+        "tag": "闭日收敛"
+      },
+      "xiu": {
+        "name": "氐",
+        "luck": "凶",
+        "element": "土",
+        "bias": -0.45
+      },
+      "hexagram": {
+        "name": "地泽临",
+        "symbol": "䷒",
+        "yang": 2,
+        "bias": 0.9,
+        "tag": "二阳浸长"
+      },
+      "qimen": {
+        "term": "小寒",
+        "dun": "阳遁",
+        "yuan": "中元",
+        "ju": 8,
+        "label": "阳遁8局",
+        "xunshou": "甲寅癸",
+        "void_branches": [
+          "子",
+          "丑"
+        ],
+        "zhifu": "天辅",
+        "zhishi": "杜门",
+        "gate_score": -0.25
+      },
+      "relations": {
+        "is_year_break": true,
+        "is_month_break": false,
+        "is_month_combine": true,
+        "is_year_combine": false,
+        "is_three_harmony": false,
+        "flags": [
+          "岁破",
+          "月合"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-10",
+      "eval_utc": "2027-01-10T14:30:00+00:00",
+      "eval_local": "2027-01-10 07:30 MST",
+      "period_yun": {
+        "yun": 9,
+        "name": "九紫离火运",
+        "element": "火",
+        "span": "2024-2043"
+      },
+      "ganzhi": {
+        "year": "丙午",
+        "month": "辛丑",
+        "day": "己丑",
+        "hour": "乙亥",
+        "year_elements": [
+          "火",
+          "火"
+        ],
+        "month_elements": [
+          "金",
+          "土"
+        ],
+        "day_elements": [
+          "土",
+          "土"
+        ]
+      },
+      "solar_term": {
+        "active": "小寒",
+        "nearest": {
+          "name": "小寒",
+          "utc": "2027-01-05T14:09:58+00:00",
+          "cst": "2027-01-05 22:09",
+          "date_cst": "2027-01-05",
+          "is_major": false,
+          "delta_days": 5.01,
+          "abs_days": 5.01
+        },
+        "in_turning_window": false,
+        "is_exact_day": false
+      },
+      "jianchu": {
+        "name": "建",
+        "bias": 0.3,
+        "vol": 0.25,
+        "tag": "建日启势"
+      },
+      "xiu": {
+        "name": "房",
+        "luck": "吉",
+        "element": "日",
+        "bias": 0.4
+      },
+      "hexagram": {
+        "name": "地泽临",
+        "symbol": "䷒",
+        "yang": 2,
+        "bias": 0.9,
+        "tag": "二阳浸长"
+      },
+      "qimen": {
+        "term": "小寒",
+        "dun": "阳遁",
+        "yuan": "下元",
+        "ju": 5,
+        "label": "阳遁5局",
+        "xunshou": "甲戌己",
+        "void_branches": [
+          "申",
+          "酉"
+        ],
+        "zhifu": "天心",
+        "zhishi": "开门",
+        "gate_score": 0.9
+      },
+      "relations": {
+        "is_year_break": false,
+        "is_month_break": false,
+        "is_month_combine": false,
+        "is_year_combine": false,
+        "is_three_harmony": false,
+        "flags": []
+      }
+    },
+    {
+      "date": "2027-01-11",
+      "eval_utc": "2027-01-11T14:30:00+00:00",
+      "eval_local": "2027-01-11 07:30 MST",
+      "period_yun": {
+        "yun": 9,
+        "name": "九紫离火运",
+        "element": "火",
+        "span": "2024-2043"
+      },
+      "ganzhi": {
+        "year": "丙午",
+        "month": "辛丑",
+        "day": "庚寅",
+        "hour": "丁亥",
+        "year_elements": [
+          "火",
+          "火"
+        ],
+        "month_elements": [
+          "金",
+          "土"
+        ],
+        "day_elements": [
+          "金",
+          "木"
+        ]
+      },
+      "solar_term": {
+        "active": "小寒",
+        "nearest": {
+          "name": "小寒",
+          "utc": "2027-01-05T14:09:58+00:00",
+          "cst": "2027-01-05 22:09",
+          "date_cst": "2027-01-05",
+          "is_major": false,
+          "delta_days": 6.01,
+          "abs_days": 6.01
+        },
+        "in_turning_window": false,
+        "is_exact_day": false
+      },
+      "jianchu": {
+        "name": "除",
+        "bias": 0.45,
+        "vol": 0.35,
+        "tag": "除旧布新"
+      },
+      "xiu": {
+        "name": "心",
+        "luck": "凶",
+        "element": "月",
+        "bias": -0.45
+      },
+      "hexagram": {
+        "name": "地泽临",
+        "symbol": "䷒",
+        "yang": 2,
+        "bias": 0.9,
+        "tag": "二阳浸长"
+      },
+      "qimen": {
+        "term": "小寒",
+        "dun": "阳遁",
+        "yuan": "下元",
+        "ju": 5,
+        "label": "阳遁5局",
+        "xunshou": "甲申庚",
+        "void_branches": [
+          "午",
+          "未"
+        ],
+        "zhifu": "天柱",
+        "zhishi": "惊门",
+        "gate_score": -0.7
+      },
+      "relations": {
+        "is_year_break": false,
+        "is_month_break": false,
+        "is_month_combine": false,
+        "is_year_combine": false,
+        "is_three_harmony": false,
+        "flags": []
+      }
+    },
+    {
+      "date": "2027-01-12",
+      "eval_utc": "2027-01-12T14:30:00+00:00",
+      "eval_local": "2027-01-12 07:30 MST",
+      "period_yun": {
+        "yun": 9,
+        "name": "九紫离火运",
+        "element": "火",
+        "span": "2024-2043"
+      },
+      "ganzhi": {
+        "year": "丙午",
+        "month": "辛丑",
+        "day": "辛卯",
+        "hour": "己亥",
+        "year_elements": [
+          "火",
+          "火"
+        ],
+        "month_elements": [
+          "金",
+          "土"
+        ],
+        "day_elements": [
+          "金",
+          "木"
+        ]
+      },
+      "solar_term": {
+        "active": "小寒",
+        "nearest": {
+          "name": "小寒",
+          "utc": "2027-01-05T14:09:58+00:00",
+          "cst": "2027-01-05 22:09",
+          "date_cst": "2027-01-05",
+          "is_major": false,
+          "delta_days": 7.01,
+          "abs_days": 7.01
+        },
+        "in_turning_window": false,
+        "is_exact_day": false
+      },
+      "jianchu": {
+        "name": "满",
+        "bias": 0.5,
+        "vol": 0.3,
+        "tag": "满日盈盛"
+      },
+      "xiu": {
+        "name": "尾",
+        "luck": "吉",
+        "element": "火",
+        "bias": 0.4
+      },
+      "hexagram": {
+        "name": "地泽临",
+        "symbol": "䷒",
+        "yang": 2,
+        "bias": 0.9,
+        "tag": "二阳浸长"
+      },
+      "qimen": {
+        "term": "小寒",
+        "dun": "阳遁",
+        "yuan": "下元",
+        "ju": 5,
+        "label": "阳遁5局",
+        "xunshou": "甲午辛",
+        "void_branches": [
+          "辰",
+          "巳"
+        ],
+        "zhifu": "天任",
+        "zhishi": "生门",
+        "gate_score": 1.0
+      },
+      "relations": {
+        "is_year_break": false,
+        "is_month_break": false,
+        "is_month_combine": false,
+        "is_year_combine": false,
+        "is_three_harmony": false,
+        "flags": []
+      }
+    },
+    {
+      "date": "2027-01-13",
+      "eval_utc": "2027-01-13T14:30:00+00:00",
+      "eval_local": "2027-01-13 07:30 MST",
+      "period_yun": {
+        "yun": 9,
+        "name": "九紫离火运",
+        "element": "火",
+        "span": "2024-2043"
+      },
+      "ganzhi": {
+        "year": "丙午",
+        "month": "辛丑",
+        "day": "壬辰",
+        "hour": "辛亥",
+        "year_elements": [
+          "火",
+          "火"
+        ],
+        "month_elements": [
+          "金",
+          "土"
+        ],
+        "day_elements": [
+          "水",
+          "土"
+        ]
+      },
+      "solar_term": {
+        "active": "小寒",
+        "nearest": {
+          "name": "大寒",
+          "utc": "2027-01-20T07:29:50+00:00",
+          "cst": "2027-01-20 15:29",
+          "date_cst": "2027-01-20",
+          "is_major": false,
+          "delta_days": -6.71,
+          "abs_days": 6.71
+        },
+        "in_turning_window": false,
+        "is_exact_day": false
+      },
+      "jianchu": {
+        "name": "平",
+        "bias": 0.05,
+        "vol": 0.0,
+        "tag": "平日均衡"
+      },
+      "xiu": {
+        "name": "箕",
+        "luck": "吉",
+        "element": "水",
+        "bias": 0.4
+      },
+      "hexagram": {
+        "name": "地泽临",
+        "symbol": "䷒",
+        "yang": 2,
+        "bias": 0.9,
+        "tag": "二阳浸长"
+      },
+      "qimen": {
+        "term": "小寒",
+        "dun": "阳遁",
+        "yuan": "下元",
+        "ju": 5,
+        "label": "阳遁5局",
+        "xunshou": "甲辰壬",
+        "void_branches": [
+          "寅",
+          "卯"
+        ],
+        "zhifu": "天英",
+        "zhishi": "景门",
+        "gate_score": 0.25
+      },
+      "relations": {
+        "is_year_break": false,
+        "is_month_break": false,
+        "is_month_combine": false,
+        "is_year_combine": false,
+        "is_three_harmony": false,
+        "flags": []
+      }
+    },
+    {
+      "date": "2027-01-14",
+      "eval_utc": "2027-01-14T14:30:00+00:00",
+      "eval_local": "2027-01-14 07:30 MST",
+      "period_yun": {
+        "yun": 9,
+        "name": "九紫离火运",
+        "element": "火",
+        "span": "2024-2043"
+      },
+      "ganzhi": {
+        "year": "丙午",
+        "month": "辛丑",
+        "day": "癸巳",
+        "hour": "癸亥",
+        "year_elements": [
+          "火",
+          "火"
+        ],
+        "month_elements": [
+          "金",
+          "土"
+        ],
+        "day_elements": [
+          "水",
+          "火"
+        ]
+      },
+      "solar_term": {
+        "active": "小寒",
+        "nearest": {
+          "name": "大寒",
+          "utc": "2027-01-20T07:29:50+00:00",
+          "cst": "2027-01-20 15:29",
+          "date_cst": "2027-01-20",
+          "is_major": false,
+          "delta_days": -5.71,
+          "abs_days": 5.71
+        },
+        "in_turning_window": false,
+        "is_exact_day": false
+      },
+      "jianchu": {
+        "name": "定",
+        "bias": 0.35,
+        "vol": -0.1,
+        "tag": "定日稳固"
+      },
+      "xiu": {
+        "name": "斗",
+        "luck": "吉",
+        "element": "木",
+        "bias": 0.4
+      },
+      "hexagram": {
+        "name": "地泽临",
+        "symbol": "䷒",
+        "yang": 2,
+        "bias": 0.9,
+        "tag": "二阳浸长"
+      },
+      "qimen": {
+        "term": "小寒",
+        "dun": "阳遁",
+        "yuan": "下元",
+        "ju": 5,
+        "label": "阳遁5局",
+        "xunshou": "甲寅癸",
+        "void_branches": [
+          "子",
+          "丑"
+        ],
+        "zhifu": "天蓬",
+        "zhishi": "休门",
+        "gate_score": 0.55
+      },
+      "relations": {
+        "is_year_break": false,
+        "is_month_break": false,
+        "is_month_combine": false,
+        "is_year_combine": false,
+        "is_three_harmony": true,
+        "flags": [
+          "三合"
+        ]
+      }
+    }
+  ]
+}
